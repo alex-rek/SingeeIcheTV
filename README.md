@@ -33,7 +33,7 @@ Developed by Artic Fox Apps. Russian readme: [README.ru.md](README.ru.md).
 sudo apt install build-essential cmake pkg-config qt6-base-dev qt6-declarative-dev \
     qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtquick-controls \
     qml6-module-qtquick-layouts qml6-module-qtqml-workerscript \
-    libmpv-dev libquickjs-dev qt6-image-formats-plugins
+    libmpv-dev libquickjs qt6-image-formats-plugins
 cmake -S . -B build
 cmake --build build -j
 ctest --test-dir build            # parser unit tests, no network needed
