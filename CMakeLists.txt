@@ -173,6 +173,8 @@ set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "YouTube client for TV and desktop")
 set(CPACK_PACKAGE_CONTACT "Artic Fox Apps")
 set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE")
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+# QML modules are loaded at run time, so shlibdeps cannot see them.
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-effects, qml6-module-qtquick-window, qml6-module-qtquick-layouts, qml6-module-qtqml-workerscript")
 set(CPACK_DEBIAN_PACKAGE_SECTION "video")
 set(CPACK_DEBIAN_PACKAGE_RECOMMENDS "qt6-image-formats-plugins")
 include(CPack)
