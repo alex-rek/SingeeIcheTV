@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SingeeIcheTV
+Comment=YouTube client for TV and desktop
+Exec=singeeichetv
+Icon=singeeichetv
+Categories=AudioVideo;Video;Player;
+Terminal=false

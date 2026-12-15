@@ -1,0 +1,13 @@
+# build output
+build/
+build-*/
+dist-*/
+*.log
+# local-only material
+vm/
+reference/
+vendor-win/
+# editors
+*.user
+.vscode/
+.idea/

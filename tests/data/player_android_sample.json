@@ -1,0 +1,2240 @@
+{
+ "playabilityStatus": {
+  "status": "OK"
+ },
+ "videoDetails": {
+  "videoId": "OFbATmx1z18",
+  "title": "Data Brokers HATE This Free Open Source Tool",
+  "lengthSeconds": "1118"
+ },
+ "streamingData": {
+  "adaptiveFormats": [
+   {
+    "itag": 308,
+    "mimeType": "video/webm; codecs=\"vp9\"",
+    "bitrate": 8013700,
+    "width": 2560,
+    "height": 1440,
+    "fps": 60,
+    "qualityLabel": "1440p60",
+    "contentLength": "193806596",
+    "averageBitrate": 1387079,
+    "url": "https://rr1.example.invalid/videoplayback?itag=308&lang=-"
+   },
+   {
+    "itag": 400,
+    "mimeType": "video/mp4; codecs=\"av01.0.12M.08\"",
+    "bitrate": 6428002,
+    "width": 2560,
+    "height": 1440,
+    "fps": 60,
+    "qualityLabel": "1440p60",
+    "contentLength": "106158805",
+    "averageBitrate": 759781,
+    "url": "https://rr1.example.invalid/videoplayback?itag=400&lang=-"
+   },
+   {
+    "itag": 299,
+    "mimeType": "video/mp4; codecs=\"avc1.64002A\"",
+    "bitrate": 3071860,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "qualityLabel": "1080p60",
+    "contentLength": "44913932",
+    "averageBitrate": 321450,
+    "url": "https://rr1.example.invalid/videoplayback?itag=299&lang=-"
+   },
+   {
+    "itag": 303,
+    "mimeType": "video/webm; codecs=\"vp9\"",
+    "bitrate": 4451264,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "qualityLabel": "1080p60",
+    "contentLength": "219198470",
+    "averageBitrate": 1568810,
+    "url": "https://rr1.example.invalid/videoplayback?itag=303&lang=-"
+   },
+   {
+    "itag": 399,
+    "mimeType": "video/mp4; codecs=\"av01.0.09M.08\"",
+    "bitrate": 2088139,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "qualityLabel": "1080p60",
+    "contentLength": "50791567",
+    "averageBitrate": 363516,
+    "url": "https://rr1.example.invalid/videoplayback?itag=399&lang=-"
+   },
+   {
+    "itag": 298,
+    "mimeType": "video/mp4; codecs=\"avc1.4D4020\"",
+    "bitrate": 1832662,
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "qualityLabel": "720p60",
+    "contentLength": "25661675",
+    "averageBitrate": 183661,
+    "url": "https://rr1.example.invalid/videoplayback?itag=298&lang=-"
+   },
+   {
+    "itag": 302,
+    "mimeType": "video/webm; codecs=\"vp9\"",
+    "bitrate": 1522757,
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "qualityLabel": "720p60",
+    "contentLength": "44753610",
+    "averageBitrate": 320302,
+    "url": "https://rr1.example.invalid/videoplayback?itag=302&lang=-"
+   },
+   {
+    "itag": 398,
+    "mimeType": "video/mp4; codecs=\"av01.0.08M.08\"",
+    "bitrate": 578204,
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "qualityLabel": "720p60",
+    "contentLength": "24981345",
+    "averageBitrate": 178792,
+    "url": "https://rr1.example.invalid/videoplayback?itag=398&lang=-"
+   },
+   {
+    "itag": 135,
+    "mimeType": "video/mp4; codecs=\"avc1.4D401F\"",
+    "bitrate": 506079,
+    "width": 854,
+    "height": 480,
+    "fps": 30,
+    "qualityLabel": "480p",
+    "contentLength": "8220782",
+    "averageBitrate": 58835,
+    "url": "https://rr1.example.invalid/videoplayback?itag=135&lang=-"
+   },
+   {
+    "itag": 244,
+    "mimeType": "video/webm; codecs=\"vp9\"",
+    "bitrate": 527311,
+    "width": 854,
+    "height": 480,
+    "fps": 30,
+    "qualityLabel": "480p",
+    "contentLength": "19525668",
+    "averageBitrate": 139743,
+    "url": "https://rr1.example.invalid/videoplayback?itag=244&lang=-"
+   },
+   {
+    "itag": 397,
+    "mimeType": "video/mp4; codecs=\"av01.0.04M.08\"",
+    "bitrate": 307875,
+    "width": 854,
+    "height": 480,
+    "fps": 30,
+    "qualityLabel": "480p",
+    "contentLength": "12873710",
+    "averageBitrate": 92136,
+    "url": "https://rr1.example.invalid/videoplayback?itag=397&lang=-"
+   },
+   {
+    "itag": 134,
+    "mimeType": "video/mp4; codecs=\"avc1.4D401E\"",
+    "bitrate": 233953,
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "qualityLabel": "360p",
+    "contentLength": "5658011",
+    "averageBitrate": 40493,
+    "url": "https://rr1.example.invalid/videoplayback?itag=134&lang=-"
+   },
+   {
+    "itag": 243,
+    "mimeType": "video/webm; codecs=\"vp9\"",
+    "bitrate": 327659,
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "qualityLabel": "360p",
+    "contentLength": "13543017",
+    "averageBitrate": 96926,
+    "url": "https://rr1.example.invalid/videoplayback?itag=243&lang=-"
+   },
+   {
+    "itag": 396,
+    "mimeType": "video/mp4; codecs=\"av01.0.01M.08\"",
+    "bitrate": 202321,
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "qualityLabel": "360p",
+    "contentLength": "8270222",
+    "averageBitrate": 59189,
+    "url": "https://rr1.example.invalid/videoplayback?itag=396&lang=-"
+   },
+   {
+    "itag": 133,
+    "mimeType": "video/mp4; codecs=\"avc1.4D4015\"",
+    "bitrate": 145419,
+    "width": 426,
+    "height": 240,
+    "fps": 30,
+    "qualityLabel": "240p",
+    "contentLength": "3314692",
+    "averageBitrate": 23722,
+    "url": "https://rr1.example.invalid/videoplayback?itag=133&lang=-"
+   },
+   {
+    "itag": 242,
+    "mimeType": "video/webm; codecs=\"vp9\"",
+    "bitrate": 144208,
+    "width": 426,
+    "height": 240,
+    "fps": 30,
+    "qualityLabel": "240p",
+    "contentLength": "6651732",
+    "averageBitrate": 47605,
+    "url": "https://rr1.example.invalid/videoplayback?itag=242&lang=-"
+   },
+   {
+    "itag": 395,
+    "mimeType": "video/mp4; codecs=\"av01.0.00M.08\"",
+    "bitrate": 107858,
+    "width": 426,
+    "height": 240,
+    "fps": 30,
+    "qualityLabel": "240p",
+    "contentLength": "4473141",
+    "averageBitrate": 32013,
+    "url": "https://rr1.example.invalid/videoplayback?itag=395&lang=-"
+   },
+   {
+    "itag": 160,
+    "mimeType": "video/mp4; codecs=\"avc1.4D400C\"",
+    "bitrate": 75488,
+    "width": 256,
+    "height": 144,
+    "fps": 30,
+    "qualityLabel": "144p",
+    "contentLength": "1818522",
+    "averageBitrate": 13015,
+    "url": "https://rr1.example.invalid/videoplayback?itag=160&lang=-"
+   },
+   {
+    "itag": 278,
+    "mimeType": "video/webm; codecs=\"vp9\"",
+    "bitrate": 80650,
+    "width": 256,
+    "height": 144,
+    "fps": 30,
+    "qualityLabel": "144p",
+    "contentLength": "4357597",
+    "averageBitrate": 31186,
+    "url": "https://rr1.example.invalid/videoplayback?itag=278&lang=-"
+   },
+   {
+    "itag": 394,
+    "mimeType": "video/mp4; codecs=\"av01.0.00M.08\"",
+    "bitrate": 78318,
+    "width": 256,
+    "height": 144,
+    "fps": 30,
+    "qualityLabel": "144p",
+    "contentLength": "3267414",
+    "averageBitrate": 23384,
+    "url": "https://rr1.example.invalid/videoplayback?itag=394&lang=-"
+   },
+   {
+    "itag": 598,
+    "mimeType": "video/webm; codecs=\"vp9\"",
+    "bitrate": 30487,
+    "width": 256,
+    "height": 144,
+    "fps": 15,
+    "qualityLabel": "144p",
+    "contentLength": "2459730",
+    "averageBitrate": 17604,
+    "url": "https://rr1.example.invalid/videoplayback?itag=598&lang=-"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50837,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Arabic",
+     "id": "ar.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=ar.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50786,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Bangla",
+     "id": "bn.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=bn.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50798,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "German (DE)",
+     "id": "de-DE.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=de-DE.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50963,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Spanish (US)",
+     "id": "es-US.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=es-US.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50805,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "French (FR)",
+     "id": "fr-FR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=fr-FR.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50795,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Hindi",
+     "id": "hi.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=hi.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50730,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Indonesian",
+     "id": "id.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=id.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50755,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Italian",
+     "id": "it.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=it.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50847,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Hebrew",
+     "id": "iw.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=iw.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50777,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Japanese",
+     "id": "ja.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=ja.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50764,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Korean",
+     "id": "ko.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=ko.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50878,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Malayalam",
+     "id": "ml.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=ml.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50720,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Dutch (NL)",
+     "id": "nl-NL.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=nl-NL.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50974,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Punjabi",
+     "id": "pa.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=pa.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50793,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Polish",
+     "id": "pl.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=pl.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50869,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Portuguese (BR)",
+     "id": "pt-BR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=pt-BR.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50755,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Russian",
+     "id": "ru.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=ru.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50714,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Tamil",
+     "id": "ta.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=ta.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50741,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Telugu",
+     "id": "te.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=te.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50745,
+    "contentLength": "6818300",
+    "audioTrack": {
+     "displayName": "Ukrainian",
+     "id": "uk.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=uk.10"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50736,
+    "contentLength": "6817735",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "isDrc": true,
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=en-US.4"
+   },
+   {
+    "itag": 139,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 50732,
+    "contentLength": "6817735",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=139&lang=en-US.4"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131270,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Arabic",
+     "id": "ar.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=ar.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131296,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Bangla",
+     "id": "bn.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=bn.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131329,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "German (DE)",
+     "id": "de-DE.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=de-DE.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131222,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Spanish (US)",
+     "id": "es-US.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=es-US.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131255,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "French (FR)",
+     "id": "fr-FR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=fr-FR.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131322,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Hindi",
+     "id": "hi.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=hi.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131312,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Indonesian",
+     "id": "id.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=id.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131366,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Italian",
+     "id": "it.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=it.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131383,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Hebrew",
+     "id": "iw.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=iw.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131315,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Japanese",
+     "id": "ja.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=ja.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131301,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Korean",
+     "id": "ko.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=ko.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131253,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Malayalam",
+     "id": "ml.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=ml.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131226,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Dutch (NL)",
+     "id": "nl-NL.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=nl-NL.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131342,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Punjabi",
+     "id": "pa.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=pa.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131349,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Polish",
+     "id": "pl.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=pl.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131294,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Portuguese (BR)",
+     "id": "pt-BR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=pt-BR.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131204,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Russian",
+     "id": "ru.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=ru.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131269,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Tamil",
+     "id": "ta.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=ta.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131315,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Telugu",
+     "id": "te.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=te.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131263,
+    "contentLength": "18093873",
+    "audioTrack": {
+     "displayName": "Ukrainian",
+     "id": "uk.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=uk.10"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131299,
+    "contentLength": "18092371",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "isDrc": true,
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=en-US.4"
+   },
+   {
+    "itag": 140,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+    "bitrate": 131310,
+    "contentLength": "18092371",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129476,
+    "url": "https://rr1.example.invalid/videoplayback?itag=140&lang=en-US.4"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 54099,
+    "contentLength": "7050998",
+    "audioTrack": {
+     "displayName": "Arabic",
+     "id": "ar.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 50457,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=ar.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 51579,
+    "contentLength": "6856458",
+    "audioTrack": {
+     "displayName": "Bangla",
+     "id": "bn.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 49064,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=bn.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53355,
+    "contentLength": "6618010",
+    "audioTrack": {
+     "displayName": "German (DE)",
+     "id": "de-DE.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 47358,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=de-DE.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53313,
+    "contentLength": "6712842",
+    "audioTrack": {
+     "displayName": "Spanish (US)",
+     "id": "es-US.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48037,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=es-US.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53201,
+    "contentLength": "6577938",
+    "audioTrack": {
+     "displayName": "French (FR)",
+     "id": "fr-FR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 47071,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=fr-FR.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53478,
+    "contentLength": "6722314",
+    "audioTrack": {
+     "displayName": "Hindi",
+     "id": "hi.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48104,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=hi.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53001,
+    "contentLength": "6694079",
+    "audioTrack": {
+     "displayName": "Indonesian",
+     "id": "id.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 47902,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=id.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53416,
+    "contentLength": "6669738",
+    "audioTrack": {
+     "displayName": "Italian",
+     "id": "it.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 47728,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=it.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 55183,
+    "contentLength": "6988113",
+    "audioTrack": {
+     "displayName": "Hebrew",
+     "id": "iw.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 50007,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=iw.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53741,
+    "contentLength": "6853686",
+    "audioTrack": {
+     "displayName": "Japanese",
+     "id": "ja.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 49045,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=ja.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 55124,
+    "contentLength": "6888659",
+    "audioTrack": {
+     "displayName": "Korean",
+     "id": "ko.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 49295,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=ko.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53789,
+    "contentLength": "6846113",
+    "audioTrack": {
+     "displayName": "Malayalam",
+     "id": "ml.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 48990,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=ml.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 54192,
+    "contentLength": "6944982",
+    "audioTrack": {
+     "displayName": "Dutch (NL)",
+     "id": "nl-NL.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 49698,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=nl-NL.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53036,
+    "contentLength": "6876793",
+    "audioTrack": {
+     "displayName": "Punjabi",
+     "id": "pa.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 49210,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=pa.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 54179,
+    "contentLength": "7028341",
+    "audioTrack": {
+     "displayName": "Polish",
+     "id": "pl.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 50294,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=pl.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53027,
+    "contentLength": "6696162",
+    "audioTrack": {
+     "displayName": "Portuguese (BR)",
+     "id": "pt-BR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 47917,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=pt-BR.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53361,
+    "contentLength": "6956782",
+    "audioTrack": {
+     "displayName": "Russian",
+     "id": "ru.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 49782,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=ru.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 54537,
+    "contentLength": "7044753",
+    "audioTrack": {
+     "displayName": "Tamil",
+     "id": "ta.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 50412,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=ta.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 53401,
+    "contentLength": "6857076",
+    "audioTrack": {
+     "displayName": "Telugu",
+     "id": "te.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 49069,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=te.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 54288,
+    "contentLength": "7062177",
+    "audioTrack": {
+     "displayName": "Ukrainian",
+     "id": "uk.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 50537,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=uk.10"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 52833,
+    "contentLength": "7120148",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "isDrc": true,
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 50956,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=en-US.4"
+   },
+   {
+    "itag": 249,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 52847,
+    "contentLength": "7119245",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "audioQuality": "AUDIO_QUALITY_LOW",
+    "averageBitrate": 50949,
+    "url": "https://rr1.example.invalid/videoplayback?itag=249&lang=en-US.4"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 133102,
+    "contentLength": "17648128",
+    "audioTrack": {
+     "displayName": "Arabic",
+     "id": "ar.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 126290,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=ar.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 135573,
+    "contentLength": "17518482",
+    "audioTrack": {
+     "displayName": "Bangla",
+     "id": "bn.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 125362,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=bn.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 142492,
+    "contentLength": "18421922",
+    "audioTrack": {
+     "displayName": "German (DE)",
+     "id": "de-DE.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 131827,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=de-DE.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 142702,
+    "contentLength": "18264475",
+    "audioTrack": {
+     "displayName": "Spanish (US)",
+     "id": "es-US.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 130700,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=es-US.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 138544,
+    "contentLength": "17735226",
+    "audioTrack": {
+     "displayName": "French (FR)",
+     "id": "fr-FR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 126913,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=fr-FR.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 144688,
+    "contentLength": "18668830",
+    "audioTrack": {
+     "displayName": "Hindi",
+     "id": "hi.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 133594,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=hi.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 144472,
+    "contentLength": "18626585",
+    "audioTrack": {
+     "displayName": "Indonesian",
+     "id": "id.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 133292,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=id.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 146284,
+    "contentLength": "18846797",
+    "audioTrack": {
+     "displayName": "Italian",
+     "id": "it.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 134867,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=it.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 128119,
+    "contentLength": "16695547",
+    "audioTrack": {
+     "displayName": "Hebrew",
+     "id": "iw.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 119473,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=iw.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 133319,
+    "contentLength": "17477857",
+    "audioTrack": {
+     "displayName": "Japanese",
+     "id": "ja.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 125071,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=ja.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 137716,
+    "contentLength": "17474936",
+    "audioTrack": {
+     "displayName": "Korean",
+     "id": "ko.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 125050,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=ko.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 135688,
+    "contentLength": "17664256",
+    "audioTrack": {
+     "displayName": "Malayalam",
+     "id": "ml.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 126405,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=ml.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 129544,
+    "contentLength": "16945942",
+    "audioTrack": {
+     "displayName": "Dutch (NL)",
+     "id": "nl-NL.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 121265,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=nl-NL.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 134856,
+    "contentLength": "17403832",
+    "audioTrack": {
+     "displayName": "Punjabi",
+     "id": "pa.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 124542,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=pa.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 134648,
+    "contentLength": "17395226",
+    "audioTrack": {
+     "displayName": "Polish",
+     "id": "pl.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 124480,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=pl.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 142119,
+    "contentLength": "18075127",
+    "audioTrack": {
+     "displayName": "Portuguese (BR)",
+     "id": "pt-BR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 129345,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=pt-BR.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 134427,
+    "contentLength": "17389648",
+    "audioTrack": {
+     "displayName": "Russian",
+     "id": "ru.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 124440,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=ru.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 137344,
+    "contentLength": "18009399",
+    "audioTrack": {
+     "displayName": "Tamil",
+     "id": "ta.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 128875,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=ta.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 138275,
+    "contentLength": "17689582",
+    "audioTrack": {
+     "displayName": "Telugu",
+     "id": "te.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 126586,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=te.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 137057,
+    "contentLength": "17838272",
+    "audioTrack": {
+     "displayName": "Ukrainian",
+     "id": "uk.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 127650,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=uk.10"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 130911,
+    "contentLength": "16649692",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "isDrc": true,
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 119156,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=en-US.4"
+   },
+   {
+    "itag": 251,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 130940,
+    "contentLength": "16648021",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "audioQuality": "AUDIO_QUALITY_MEDIUM",
+    "averageBitrate": 119144,
+    "url": "https://rr1.example.invalid/videoplayback?itag=251&lang=en-US.4"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32883,
+    "contentLength": "4302771",
+    "audioTrack": {
+     "displayName": "Arabic",
+     "id": "ar.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=ar.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32937,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Bangla",
+     "id": "bn.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=bn.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32947,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "German (DE)",
+     "id": "de-DE.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=de-DE.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32958,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Spanish (US)",
+     "id": "es-US.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=es-US.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32906,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "French (FR)",
+     "id": "fr-FR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=fr-FR.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32925,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Hindi",
+     "id": "hi.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=hi.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32878,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Indonesian",
+     "id": "id.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=id.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32881,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Italian",
+     "id": "it.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=it.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32888,
+    "contentLength": "4302725",
+    "audioTrack": {
+     "displayName": "Hebrew",
+     "id": "iw.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=iw.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32862,
+    "contentLength": "4302841",
+    "audioTrack": {
+     "displayName": "Japanese",
+     "id": "ja.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30788,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=ja.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32878,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Korean",
+     "id": "ko.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=ko.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32919,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Malayalam",
+     "id": "ml.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=ml.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32842,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Dutch (NL)",
+     "id": "nl-NL.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=nl-NL.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32914,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Punjabi",
+     "id": "pa.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=pa.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32855,
+    "contentLength": "4302750",
+    "audioTrack": {
+     "displayName": "Polish",
+     "id": "pl.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=pl.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32882,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Portuguese (BR)",
+     "id": "pt-BR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=pt-BR.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32859,
+    "contentLength": "4302731",
+    "audioTrack": {
+     "displayName": "Russian",
+     "id": "ru.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=ru.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32857,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Tamil",
+     "id": "ta.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=ta.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32892,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Telugu",
+     "id": "te.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=te.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32887,
+    "contentLength": "4302709",
+    "audioTrack": {
+     "displayName": "Ukrainian",
+     "id": "uk.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=uk.10"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32878,
+    "contentLength": "4302352",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "isDrc": true,
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=en-US.4"
+   },
+   {
+    "itag": 599,
+    "mimeType": "audio/mp4; codecs=\"mp4a.40.5\"",
+    "bitrate": 32870,
+    "contentLength": "4302352",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 30787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=599&lang=en-US.4"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 37367,
+    "contentLength": "4875314",
+    "audioTrack": {
+     "displayName": "Arabic",
+     "id": "ar.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34887,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=ar.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 35921,
+    "contentLength": "4754068",
+    "audioTrack": {
+     "displayName": "Bangla",
+     "id": "bn.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34020,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=bn.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 35896,
+    "contentLength": "4581800",
+    "audioTrack": {
+     "displayName": "German (DE)",
+     "id": "de-DE.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 32787,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=de-DE.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 36206,
+    "contentLength": "4642546",
+    "audioTrack": {
+     "displayName": "Spanish (US)",
+     "id": "es-US.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 33222,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=es-US.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 35956,
+    "contentLength": "4548290",
+    "audioTrack": {
+     "displayName": "French (FR)",
+     "id": "fr-FR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 32547,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=fr-FR.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 36211,
+    "contentLength": "4652950",
+    "audioTrack": {
+     "displayName": "Hindi",
+     "id": "hi.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 33296,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=hi.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 36046,
+    "contentLength": "4641710",
+    "audioTrack": {
+     "displayName": "Indonesian",
+     "id": "id.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 33216,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=id.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 36220,
+    "contentLength": "4618227",
+    "audioTrack": {
+     "displayName": "Italian",
+     "id": "it.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 33048,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=it.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 38128,
+    "contentLength": "4814280",
+    "audioTrack": {
+     "displayName": "Hebrew",
+     "id": "iw.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34451,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=iw.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 36493,
+    "contentLength": "4736233",
+    "audioTrack": {
+     "displayName": "Japanese",
+     "id": "ja.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 33892,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=ja.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 36783,
+    "contentLength": "4761648",
+    "audioTrack": {
+     "displayName": "Korean",
+     "id": "ko.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34074,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=ko.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 37071,
+    "contentLength": "4741186",
+    "audioTrack": {
+     "displayName": "Malayalam",
+     "id": "ml.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 33927,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=ml.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 37034,
+    "contentLength": "4784327",
+    "audioTrack": {
+     "displayName": "Dutch (NL)",
+     "id": "nl-NL.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34236,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=nl-NL.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 36678,
+    "contentLength": "4764384",
+    "audioTrack": {
+     "displayName": "Punjabi",
+     "id": "pa.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34093,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=pa.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 37137,
+    "contentLength": "4847746",
+    "audioTrack": {
+     "displayName": "Polish",
+     "id": "pl.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34690,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=pl.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 35840,
+    "contentLength": "4623566",
+    "audioTrack": {
+     "displayName": "Portuguese (BR)",
+     "id": "pt-BR.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 33086,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=pt-BR.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 36523,
+    "contentLength": "4804716",
+    "audioTrack": {
+     "displayName": "Russian",
+     "id": "ru.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34382,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=ru.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 37820,
+    "contentLength": "4887930",
+    "audioTrack": {
+     "displayName": "Tamil",
+     "id": "ta.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34978,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=ta.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 37039,
+    "contentLength": "4755968",
+    "audioTrack": {
+     "displayName": "Telugu",
+     "id": "te.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34033,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=te.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 36865,
+    "contentLength": "4880047",
+    "audioTrack": {
+     "displayName": "Ukrainian",
+     "id": "uk.10",
+     "audioIsDefault": false,
+     "isAutoDubbed": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34921,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=uk.10"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 36674,
+    "contentLength": "4864857",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "isDrc": true,
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34816,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=en-US.4"
+   },
+   {
+    "itag": 600,
+    "mimeType": "audio/webm; codecs=\"opus\"",
+    "bitrate": 36657,
+    "contentLength": "4864156",
+    "audioTrack": {
+     "displayName": "English (US) original",
+     "id": "en-US.4",
+     "audioIsDefault": true
+    },
+    "audioQuality": "AUDIO_QUALITY_ULTRALOW",
+    "averageBitrate": 34811,
+    "url": "https://rr1.example.invalid/videoplayback?itag=600&lang=en-US.4"
+   }
+  ]
+ }
+}

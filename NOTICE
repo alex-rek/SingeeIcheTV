@@ -1,0 +1,19 @@
+SingeeIcheTV
+Copyright (C) 2026 Artic Fox Apps
+
+Licensed under the GNU General Public License, version 3 or later.
+
+SingeeIcheTV is an independent Linux application. Its design and the behavior of its YouTube client are guided by
+SmartTube (https://github.com/yuliskov/SmartTube) and MediaServiceCore (https://github.com/yuliskov/MediaServiceCore),
+both GPL-3.0. Where code is ported from those projects, the original copyright notices must be kept in the
+ported files and listed here.
+
+Third-party components used at run time: Qt 6 (LGPL-3.0), libmpv (GPL-2.0-or-later / LGPL-2.1-or-later), yt-dlp (Unlicense).
+
+Icons in qml/icons/ are copied from SmartTube (https://github.com/yuliskov/SmartTube, GPL-3.0)
+and, for the lb_ic_* files, from AndroidX Leanback (Apache-2.0).
+
+src/js contains the YouTube challenge solver used to decode stream URLs: yt.solver.core.js from yt-dlp/ejs (Unlicense),
+meriyah 6.1.4 (ISC) and astring 1.9.0 (MIT), copied from SmartTube's MediaServiceCore (GPL-3.0). polyfill.js is also from there.
+
+This project is unofficial and is not affiliated with YouTube or Google. SponsorBlock data (sponsor.ajay.app) is licensed CC BY-NC-SA 4.0 by Ajay Ramachandran; DeArrow data likewise.
