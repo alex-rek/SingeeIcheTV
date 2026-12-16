@@ -82,6 +82,10 @@ const AudioLanguage *pickLanguage(const QList<AudioLanguage> &languages, const Q
         for (const AudioLanguage &l : languages)
             if (l.lang == want)
                 return &l;
+        const QString wantBase = want.section('-', 0, 0).section('.', 0, 0); // "en" also matches "en-US"
+        for (const AudioLanguage &l : languages)
+            if (l.lang.section('-', 0, 0) == wantBase)
+                return &l;
     }
     for (const AudioLanguage &l : languages)
         if (l.isDefault)

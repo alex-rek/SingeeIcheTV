@@ -18,6 +18,7 @@ FocusScope {
 
     signal playRequested(string videoId, var queue)
     signal navRequested()
+    signal backRequested() // Back pressed in the content: the main window decides (leave the app or go up)
     signal closeRequested()
     signal channelRequested(string videoId)
     signal sidebarRequested()
@@ -149,8 +150,8 @@ FocusScope {
             }
             else event.accepted = false
         }
-        Keys.onEscapePressed: { if (page.fixedBrowseId.length > 0) page.closeRequested(); else if (page.inPlaylist) page.closePlaylist(); else page.navRequested() }
-        Keys.onBackPressed: { if (page.fixedBrowseId.length > 0) page.closeRequested(); else if (page.inPlaylist) page.closePlaylist(); else page.navRequested() }
+        Keys.onEscapePressed: { if (page.fixedBrowseId.length > 0) page.closeRequested(); else if (page.inPlaylist) page.closePlaylist(); else page.backRequested() }
+        Keys.onBackPressed: { if (page.fixedBrowseId.length > 0) page.closeRequested(); else if (page.inPlaylist) page.closePlaylist(); else page.backRequested() }
         // Page in more subscriptions when the selection nears the end.
         onCurrentIndexChanged: if (feed.hasMore && currentIndex >= count - 12) feed.loadMore()
 

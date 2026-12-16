@@ -16,6 +16,8 @@
 #include <QSGRendererInterface>
 
 #include <clocale>
+#include <cstdio>
+#include <cstdlib>
 
 int main(int argc, char *argv[])
 {
@@ -74,5 +76,10 @@ int main(int argc, char *argv[])
                      []() { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.loadFromModule("SingeeIcheTV", "Main");
 
-    return app.exec();
+    const int code = app.exec();
+    // Tearing the engine down (libmpv's render context, its worker threads) can hang for good on Windows once the
+    // window is gone, leaving an invisible process behind. Everything that must be saved is saved by now, so leave
+    // right here without running the destructors.
+    std::fflush(nullptr);
+    std::_Exit(code);
 }

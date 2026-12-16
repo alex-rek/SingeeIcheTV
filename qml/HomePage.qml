@@ -14,6 +14,7 @@ FocusScope {
 
     signal playRequested(string videoId, var queue)
     signal navRequested()
+    signal backRequested() // Back pressed in the content: the main window decides (leave the app or go up)
     signal channelRequested(string videoId)
     signal sidebarRequested()
 
@@ -75,7 +76,8 @@ FocusScope {
         }
         onCurrentIndexChanged: if (feed.hasMore && currentIndex >= count - 3) feed.loadMore()
         Keys.onLeftPressed: page.sidebarRequested()
-        Keys.onEscapePressed: page.navRequested()
+        Keys.onEscapePressed: page.backRequested()
+        Keys.onBackPressed: page.backRequested()
         Keys.onReturnPressed: if (count === 0) page.reload()
 
         delegate: FocusScope {

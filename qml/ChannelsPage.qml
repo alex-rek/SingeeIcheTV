@@ -14,6 +14,7 @@ FocusScope {
 
     signal playRequested(string videoId, var queue)
     signal navRequested()
+    signal backRequested() // Back pressed in the content: the main window decides (leave the app or go up)
     signal channelRequested(string videoId)
     signal sidebarRequested()
 
@@ -74,8 +75,8 @@ FocusScope {
         Keys.onRightPressed: if (grid.count > 0) grid.forceActiveFocus()
         Keys.onReturnPressed: if (grid.count > 0) grid.forceActiveFocus()
         Keys.onEnterPressed: if (grid.count > 0) grid.forceActiveFocus()
-        Keys.onEscapePressed: page.navRequested()
-        Keys.onBackPressed: page.navRequested()
+        Keys.onEscapePressed: page.backRequested()
+        Keys.onBackPressed: page.backRequested()
 
         highlight: Item {}
         delegate: Item {

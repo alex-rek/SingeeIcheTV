@@ -217,19 +217,15 @@ Window {
     property int videoItagOverride: 0
     property int audioItagOverride: 0
     // Audio language ("ru", ...) chosen under "Язык видео"; kept for the following videos of this run, "" = original.
-    property string audioLangPref: ""
+    readonly property string audioLangPref: String(settingValue("audioLang"))
     function currentLanguageName() {
         for (const l of resolver.audioLanguages) if (l.lang === resolver.audioLanguage) return l.name
         return ""
     }
     function languagePage() {
         const items = []
-        const langs = resolver.audioLanguages
-        var original = ""
-        for (const l of langs) if (l.isDefault) original = l.name
-        if (langs.length > 1) items.push({ id: "l:", label: "Оригинал" + (original.length > 0 ? " (" + original + ")" : ""), check: root.audioLangPref === "" })
-        for (const l of langs) items.push({ id: "l:" + l.lang, label: l.name, check: root.audioLangPref !== "" && l.lang === resolver.audioLanguage })
-        if (langs.length <= 1) items.push({ id: "l:none", label: "У этого видео нет других языков" })
+        for (const o of settingDefs.audioLang.opts)
+            items.push({ id: "l:" + o[0], label: o[1], check: o[0] === root.audioLangPref })
         return { title: "Язык видео", items: items }
     }
     function currentFormatLabel(kind) {
@@ -341,6 +337,11 @@ Window {
             opts: [[50, "50%"], [75, "75%"], [100, "100%"], [125, "125%"], [150, "150%"], [200, "200%"]] },
         subPos: { label: "Нижний сдвиг субтитров", def: 100,
             opts: [[100, "Нет"], [95, "Небольшой"], [90, "Средний"], [85, "Большой"]] },
+        audioLang: { label: "Язык видео", def: "",
+            opts: [["", "По умолчанию"], ["ru", "Русский"], ["en", "Английский"], ["uk", "Украинский"], ["be", "Белорусский"],
+                   ["kk", "Казахский"], ["de", "Немецкий"], ["fr", "Французский"], ["es", "Испанский"], ["it", "Итальянский"], ["pt", "Португальский"],
+                   ["pl", "Польский"], ["tr", "Турецкий"], ["ar", "Арабский"], ["hi", "Хинди"], ["bn", "Бенгальский"], ["id", "Индонезийский"],
+                   ["ja", "Японский"], ["ko", "Корейский"], ["zh", "Китайский"]] },
         sbMin: { label: "Короткие сегменты", def: 0,
             opts: [[0, "Не игнорировать"], [1, "Короче 1 с"], [3, "Короче 3 с"], [5, "Короче 5 с"], [10, "Короче 10 с"]] }
     })
@@ -352,7 +353,7 @@ Window {
     })
     readonly property var settingGroups: ({
         "Общие": ["o:startSection", "o:exitMode", "t:startFullscreen", "t:hardwareDecoding"],
-        "Плеер": ["o:afterEnd", "o:maxHeight", "o:defaultSpeed", "o:hideUi", "o:seekStep", "o:sleep"],
+        "Плеер": ["o:afterEnd", "o:maxHeight", "o:defaultSpeed", "o:hideUi", "o:seekStep", "o:audioLang", "o:sleep"],
         "Субтитры": ["o:subColor", "o:subBack", "o:subScale", "o:subPos"],
         "SponsorBlock": ["t:sponsorBlock", "g:Выбрать действие", "o:sbMin"],
         "Выбрать действие": ["o:sb_sponsor", "o:sb_intro", "o:sb_outro", "o:sb_interaction", "o:sb_selfpromo", "o:sb_music_offtopic", "o:sb_preview", "o:sb_filler"],
@@ -438,12 +439,11 @@ Window {
         else if (id === "speed") pushPage(speedPage())
         else if (id === "subs") pushPage(subsPage())
         else if (id === "lang") pushPage(languagePage())
-        else if (id === "l:none") panelBack()
         else if (id.startsWith("l:")) {
-            root.audioLangPref = id.substring(2)
+            root.setSetting("audioLang", id.substring(2)) // remembered for every following video
             root.audioItagOverride = 0 // an itag belongs to one language
             root.resumeAt = player.position
-            resolver.resolve(root.currentId, root.maxHeightNow(), root.videoItagOverride, 0, root.audioLangPref)
+            resolver.resolve(root.currentId, root.maxHeightNow(), root.videoItagOverride, 0, id.substring(2))
             root.closePanel()
         }
         else if (id === "vfmt") pushPage(formatPage("v"))
@@ -502,6 +502,12 @@ Window {
             if (exitArmed) Qt.quit()
             else { exitArmed = true; exitTimer.restart(); showToast("Нажмите «Назад» ещё раз, чтобы выйти") }
         }
+    }
+
+    // Back pressed inside a section's content: leave the app as the Settings say, or go up to the header when exiting is off.
+    function backFromContent() {
+        if (String(settingValue("exitMode")) === "none") header.forceActiveFocus()
+        else backAtRoot()
     }
 
     function toggleFullscreen() {
@@ -1223,6 +1229,7 @@ Window {
                     emptyText: "Нет новостей"
                     onPlayRequested: (id, queue) => root.playVideo(id, queue)
                     onNavRequested: header.forceActiveFocus()
+                    onBackRequested: root.backFromContent()
                     onSidebarRequested: root.openSidebar()
                     onChannelRequested: (id) => root.openChannelOfVideo(id)
                 }
@@ -1237,6 +1244,7 @@ Window {
                     signInText: "Войдите во вкладке «Аккаунт», чтобы видеть подписки"
                     onPlayRequested: (id, queue) => root.playVideo(id, queue)
                     onNavRequested: header.forceActiveFocus()
+                    onBackRequested: root.backFromContent()
                     onSidebarRequested: root.openSidebar()
                     onChannelRequested: (id) => root.openChannelOfVideo(id)
                 }
@@ -1251,6 +1259,7 @@ Window {
                     signInText: "Войдите во вкладке «Аккаунт», чтобы видеть историю"
                     onPlayRequested: (id, queue) => root.playVideo(id, queue)
                     onNavRequested: header.forceActiveFocus()
+                    onBackRequested: root.backFromContent()
                     onSidebarRequested: root.openSidebar()
                     onChannelRequested: (id) => root.openChannelOfVideo(id)
                 }
@@ -1265,6 +1274,7 @@ Window {
                     signInText: "Войдите во вкладке «Аккаунт», чтобы видеть плейлисты"
                     onPlayRequested: (id, queue) => root.playVideo(id, queue)
                     onNavRequested: header.forceActiveFocus()
+                    onBackRequested: root.backFromContent()
                     onSidebarRequested: root.openSidebar()
                     onChannelRequested: (id) => root.openChannelOfVideo(id)
                 }
@@ -1278,6 +1288,7 @@ Window {
                     emptyText: "Сейчас нет трансляций"
                     onPlayRequested: (id, queue) => root.playVideo(id, queue)
                     onNavRequested: header.forceActiveFocus()
+                    onBackRequested: root.backFromContent()
                     onSidebarRequested: root.openSidebar()
                     onChannelRequested: (id) => root.openChannelOfVideo(id)
                 }
@@ -1291,6 +1302,7 @@ Window {
                     emptyText: "Раздел «Детям» пуст"
                     onPlayRequested: (id, queue) => root.playVideo(id, queue)
                     onNavRequested: header.forceActiveFocus()
+                    onBackRequested: root.backFromContent()
                     onSidebarRequested: root.openSidebar()
                     onChannelRequested: (id) => root.openChannelOfVideo(id)
                 }
@@ -1304,6 +1316,7 @@ Window {
                     emptyText: "Нет спортивных видео"
                     onPlayRequested: (id, queue) => root.playVideo(id, queue)
                     onNavRequested: header.forceActiveFocus()
+                    onBackRequested: root.backFromContent()
                     onSidebarRequested: root.openSidebar()
                     onChannelRequested: (id) => root.openChannelOfVideo(id)
                 }
@@ -1317,6 +1330,7 @@ Window {
                     emptyText: "Нет музыкальных видео"
                     onPlayRequested: (id, queue) => root.playVideo(id, queue)
                     onNavRequested: header.forceActiveFocus()
+                    onBackRequested: root.backFromContent()
                     onSidebarRequested: root.openSidebar()
                     onChannelRequested: (id) => root.openChannelOfVideo(id)
                 }
@@ -1328,6 +1342,7 @@ Window {
                     active: root.tab === 14
                     onPlayRequested: (id, queue) => root.playVideo(id, queue)
                     onNavRequested: header.forceActiveFocus()
+                    onBackRequested: root.backFromContent()
                     onSidebarRequested: root.openSidebar()
                     onChannelRequested: (id) => root.openChannelOfVideo(id)
                 }
@@ -1342,6 +1357,7 @@ Window {
                     signInText: "Войдите во вкладке «Аккаунт», чтобы увидеть свои видео"
                     onPlayRequested: (id, queue) => root.playVideo(id, queue)
                     onNavRequested: header.forceActiveFocus()
+                    onBackRequested: root.backFromContent()
                     onSidebarRequested: root.openSidebar()
                     onChannelRequested: (id) => root.openChannelOfVideo(id)
                 }
