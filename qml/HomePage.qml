@@ -20,7 +20,7 @@ FocusScope {
     // True while a row below the first one is selected: the header makes room for the rows then.
     readonly property bool compact: rows.activeFocus && rows.currentIndex >= 1
     function focusContent() { rows.forceActiveFocus() }
-    function reload() { if (auth.signedIn) feed.load() }
+    function reload() { feed.load() } // works signed out too: the sections are public, only the recommendations are personal
 
     FeedController {
         id: feed
@@ -31,7 +31,7 @@ FocusScope {
 
     Connections {
         target: page.auth
-        function onAccountSwitched() { feed.clear(); if (page.auth.signedIn && page.active) feed.load() }
+        function onAccountSwitched() { feed.clear(); if (page.active) feed.load() }
         function onStateChanged() { if (page.auth.signedIn && page.active) feed.load() }
     }
     // Deferred: a page that is active from the start would otherwise load before the feed has its account.
@@ -47,7 +47,7 @@ FocusScope {
         wrapMode: Text.Wrap
         width: parent.width * 0.7
         text: feed.busy ? "Загрузка…"
-            : feed.signInRequired || !page.auth.signedIn ? "Войдите во вкладке «Аккаунт», чтобы видеть рекомендации"
+            : feed.signInRequired ? "Войдите во вкладке «Аккаунт», чтобы видеть рекомендации"
             : feed.error.length > 0 ? feed.error
             : page.topicId.length > 0 ? page.emptyText
             : "Нажмите Enter, чтобы загрузить"

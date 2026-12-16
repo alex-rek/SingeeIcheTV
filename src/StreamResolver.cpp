@@ -89,6 +89,15 @@ void StreamResolver::resolve(const QString &videoId, int maxHeight, int videoIta
         m_captionTracks.clear();
         emit detailsChanged();
     }
+#ifndef Q_OS_WIN
+    // Signed out, YouTube refuses the direct stream URLs beyond the first megabytes (no PO token), so hand the video
+    // to mpv's yt-dlp hook right away. Windows builds do not ship yt-dlp and keep trying the direct streams.
+    if (!m_auth || !m_auth->signedIn()) {
+        finish(false);
+        QMetaObject::invokeMethod(this, [this]() { emit failed(QStringLiteral("signed out: using yt-dlp")); }, Qt::QueuedConnection);
+        return;
+    }
+#endif
     finish(true);
 
     // The title comes from oEmbed, a small unauthenticated request that runs alongside stream resolution.

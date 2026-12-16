@@ -56,6 +56,8 @@ public:
 
     // Calls `ok` with a valid access token (refreshing it when needed) or `fail` with a message.
     void withToken(const std::function<void(const QString &)> &ok, const std::function<void(const QString &)> &fail);
+    // Like withToken(), but a signed-out user gets an empty token (anonymous request) instead of a failure.
+    void withTokenOrAnonymous(const std::function<void(const QString &)> &ok, const std::function<void(const QString &)> &fail);
 
 signals:
     void stateChanged();

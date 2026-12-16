@@ -428,6 +428,16 @@ void AuthController::withToken(const std::function<void(const QString &)> &ok,
     refreshAccessToken(ok, failCb);
 }
 
+void AuthController::withTokenOrAnonymous(const std::function<void(const QString &)> &ok,
+                                          const std::function<void(const QString &)> &failCb)
+{
+    if (m_refreshToken.isEmpty() && m_accessToken.isEmpty()) {
+        ok(QString());
+        return;
+    }
+    withToken(ok, failCb);
+}
+
 void AuthController::refreshAccessToken(const std::function<void(const QString &)> &ok,
                                         const std::function<void(const QString &)> &failCb)
 {

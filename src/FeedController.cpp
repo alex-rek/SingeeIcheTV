@@ -112,6 +112,8 @@ void FeedController::loadKids()
         {"Сказки", "сказки для детей мультик"},
         {"Развивающие видео", "развивающие мультики для детей"},
         {"Союзмультфильм", "советские мультфильмы союзмультфильм"},
+        {"Disney", "Disney cartoon for kids"},
+        {"Cartoon", "cartoon for kids"},
     };
     const quint64 generation = ++m_generation;
     setError({});
@@ -186,7 +188,7 @@ void FeedController::post(const QJsonObject &extra, bool continuation)
     setError({});
     setBusy(true);
 
-    m_auth->withToken(
+    m_auth->withTokenOrAnonymous(
         [this, extra, continuation, generation](const QString &token) {
             if (generation != m_generation)
                 return;
