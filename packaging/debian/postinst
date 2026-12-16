@@ -1,0 +1,48 @@
+#!/bin/sh
+# SingeeIcheTV: signed-out playback needs a current yt-dlp (the one in the Debian/Ubuntu repositories is too old for
+# YouTube). Make sure one is present: when yt-dlp is missing or older than MIN_VERSION, fetch the official standalone
+# build from the yt-dlp GitHub releases, check it against the published SHA2-256SUMS and install it to /usr/local/bin.
+# A failure here never fails the package installation.
+set -e
+
+[ "$1" = "configure" ] || exit 0
+
+MIN_VERSION=20260101
+BASE=https://github.com/yt-dlp/yt-dlp/releases/latest/download
+TARGET=/usr/local/bin/yt-dlp
+
+version_ok() {
+    v=$("$1" --version 2>/dev/null | tr -d '.' | cut -c1-8) || return 1
+    [ -n "$v" ] && [ "$v" -ge "$MIN_VERSION" ] 2>/dev/null
+}
+
+# Any current yt-dlp will do: ours in /usr/local/bin, or one the user installed elsewhere on the PATH.
+for existing in "$TARGET" "$(command -v yt-dlp 2>/dev/null)" /usr/local/bin/yt-dlp /usr/bin/yt-dlp "$HOME/.local/bin/yt-dlp"; do
+    if [ -x "$existing" ] && version_ok "$existing"; then
+        exit 0
+    fi
+done
+
+fetch() { # url output
+    if command -v curl >/dev/null 2>&1; then curl -fsSL --max-time 180 -o "$2" "$1"
+    elif command -v wget >/dev/null 2>&1; then wget -q -T 180 -O "$2" "$1"
+    else return 1; fi
+}
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+if fetch "$BASE/yt-dlp_linux" "$tmp/yt-dlp_linux" && fetch "$BASE/SHA2-256SUMS" "$tmp/SHA2-256SUMS"; then
+    expected=$(grep ' yt-dlp_linux$' "$tmp/SHA2-256SUMS" | cut -d' ' -f1)
+    actual=$(sha256sum "$tmp/yt-dlp_linux" | cut -d' ' -f1)
+    if [ -n "$expected" ] && [ "$expected" = "$actual" ]; then
+        install -m 755 "$tmp/yt-dlp_linux" "$TARGET"
+        echo "singeeichetv: installed yt-dlp $("$TARGET" --version 2>/dev/null) to $TARGET"
+        exit 0
+    fi
+    echo "singeeichetv: the downloaded yt-dlp did not match its checksum; not installed." >&2
+else
+    echo "singeeichetv: could not download yt-dlp." >&2
+fi
+echo "singeeichetv: watching without signing in needs a current yt-dlp: https://github.com/yt-dlp/yt-dlp/releases" >&2
+exit 0

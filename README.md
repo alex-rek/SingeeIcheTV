@@ -43,8 +43,10 @@ cd build && cpack -G DEB          # optional: a .deb package
 
 `qt6-image-formats-plugins` lets the app show DeArrow's WebP thumbnails. Stream URLs are decoded in-process
 (the `n` parameter is solved by the yt-dlp/ejs solver inside QuickJS). Signed out, YouTube serves only the first
-megabytes of some streams, so playback then falls back to mpv's yt-dlp hook; install a **current** yt-dlp release
-for that (the Debian package is too old).
+megabytes of some streams, so playback then falls back to mpv's yt-dlp hook, which needs a **current** yt-dlp (the
+Debian/Ubuntu package is too old). The `.deb` takes care of it: when it is installed it checks for a yt-dlp from
+2026 or later and otherwise downloads the official standalone build from the yt-dlp releases (verified against the
+published SHA2-256SUMS) to `/usr/local/bin/yt-dlp`. Update it later with `sudo yt-dlp -U`.
 
 ## Build on Windows
 
