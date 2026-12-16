@@ -24,6 +24,7 @@ Window {
                                   livePage, kidsPage, sportsPage, musicPage, channelsPage, myVideosPage]
     readonly property var sections: [
         { name: "Главная",         icon: "icon_home", tab: 1 },
+        { name: "В эфире",         glyph: "live", tab: 10 },
         { name: "Детям",           glyph: "kids", tab: 11 },
         { name: "Спорт",           glyph: "sports", tab: 12 },
         { name: "Музыка",          glyph: "music", tab: 13 },
