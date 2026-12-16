@@ -102,12 +102,8 @@ void StreamResolver::resolve(const QString &videoId, int maxHeight, int videoIta
 #else
     const bool haveYtDlp = true;
 #endif
-    if (haveYtDlp && (!m_auth || !m_auth->signedIn())) {
-        finish(false);
-        QMetaObject::invokeMethod(this, [this]() { emit failed(QStringLiteral("signed out: using yt-dlp")); }, Qt::QueuedConnection);
-        return;
-    }
-    finish(true);
+    const bool viaYtDlp = haveYtDlp && (!m_auth || !m_auth->signedIn());
+    finish(!viaYtDlp);
 
     // The title comes from oEmbed, a small unauthenticated request that runs alongside stream resolution.
     if (m_titleReply) {
@@ -128,6 +124,10 @@ void StreamResolver::resolve(const QString &videoId, int maxHeight, int videoIta
             emit titleKnown(title);
     });
 
+    if (viaYtDlp) { // the title above still arrives, so the player does not show the bare URL
+        QMetaObject::invokeMethod(this, [this]() { emit failed(QStringLiteral("signed out: using yt-dlp")); }, Qt::QueuedConnection);
+        return;
+    }
     if (m_auth && m_auth->signedIn())
         attemptTv();
     else

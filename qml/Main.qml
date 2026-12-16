@@ -602,10 +602,15 @@ Window {
         onTitleKnown: (title) => player.setTitle(title)
         onFailed: (message) => {
             console.warn("Stream resolver failed (" + message + "), falling back to yt-dlp")
-            // yt-dlp picks the audio of the language chosen under "Язык видео" when the video has it.
-            const cap = "[height<=?1080][vcodec!*=av01]"
-            const lang = root.audioLangPref.length > 0 ? "bestvideo" + cap + "+bestaudio[language^=" + root.audioLangPref.split("-")[0] + "]/" : ""
-            player.setOption("ytdl-format", lang + "bestvideo" + cap + "+bestaudio/best[height<=?1080]")
+            // HLS streams first: mpv cannot chunk the plain https ones, which YouTube answers with 403 beyond the first
+            // megabytes. yt-dlp also picks the audio of the language chosen under "Язык видео" when the video has it.
+            const h = "[height<=?1080]", noAv1 = "[vcodec!*=av01]"
+            const al = root.audioLangPref.length > 0 ? "[language^=" + root.audioLangPref.split("-")[0] + "]" : ""
+            player.setOption("ytdl-format",
+                "bestvideo[protocol^=m3u8]" + h + "[vcodec^=avc1]+bestaudio[protocol^=m3u8]" + al
+                + "/bestvideo[protocol^=m3u8]" + h + noAv1 + "+bestaudio[protocol^=m3u8]" + al
+                + "/bestvideo" + h + noAv1 + "+bestaudio" + al
+                + "/bestvideo" + h + noAv1 + "+bestaudio/best" + h)
             player.play("https://www.youtube.com/watch?v=" + root.currentId)
         }
     }

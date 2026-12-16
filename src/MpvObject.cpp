@@ -179,7 +179,10 @@ MpvObject::MpvObject(QQuickItem *parent) : QQuickFramebufferObject(parent)
     // SINGEEICHETV_YTDL_FORMAT overrides the selector for debugging.
     QByteArray format = qgetenv("SINGEEICHETV_YTDL_FORMAT");
     if (format.isEmpty())
-        format = "bestvideo[height<=?1080][vcodec!*=av01]+bestaudio/best[height<=?1080]";
+        // HLS first: mpv cannot chunk the plain https streams, which YouTube refuses with 403 beyond the first megabytes.
+        format = "bestvideo[protocol^=m3u8][height<=?1080][vcodec^=avc1]+bestaudio[protocol^=m3u8]"
+                 "/bestvideo[protocol^=m3u8][height<=?1080][vcodec!*=av01]+bestaudio[protocol^=m3u8]"
+                 "/bestvideo[height<=?1080][vcodec!*=av01]+bestaudio/best[height<=?1080]";
     mpv_set_option_string(m_mpv, "ytdl-format", format.constData());
 
     if (mpv_initialize(m_mpv) < 0)
