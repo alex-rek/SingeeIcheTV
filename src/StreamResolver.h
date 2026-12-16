@@ -31,6 +31,9 @@ class StreamResolver : public QObject
     // The streams the last response offered: [{itag, label}], and the itags in use.
     Q_PROPERTY(QVariantList videoFormats READ videoFormats NOTIFY formatsChanged)
     Q_PROPERTY(QVariantList audioFormats READ audioFormats NOTIFY formatsChanged)
+    // The dubs of the last response: [{id, lang, name, isDefault}], and the language code of the one in use.
+    Q_PROPERTY(QVariantList audioLanguages READ audioLanguages NOTIFY formatsChanged)
+    Q_PROPERTY(QString audioLanguage READ audioLanguage NOTIFY formatsChanged)
     Q_PROPERTY(int videoItag READ videoItag NOTIFY formatsChanged)
     Q_PROPERTY(int audioItag READ audioItag NOTIFY formatsChanged)
     Q_PROPERTY(AuthController *auth READ auth WRITE setAuth NOTIFY authChanged)
@@ -43,7 +46,9 @@ public:
     void setAuth(AuthController *auth);
 
     // videoItag / audioItag pick an exact stream from videoFormats / audioFormats (0 = automatic).
-    Q_INVOKABLE void resolve(const QString &videoId, int maxHeight = 1080, int videoItag = 0, int audioItag = 0);
+    // audioLanguage (a language code such as "ru", or "") picks that dub when the video has it.
+    Q_INVOKABLE void resolve(const QString &videoId, int maxHeight = 1080, int videoItag = 0, int audioItag = 0,
+                             const QString &audioLanguage = QString());
     Q_INVOKABLE void cancel();
     // Fetches and preprocesses the player script ahead of the first video, so playback starts sooner.
     Q_INVOKABLE void warmUp();
@@ -52,6 +57,8 @@ public:
     QVariantList captionTracks() const { return m_captionTracks; }
     QVariantList videoFormats() const { return m_videoFormats; }
     QVariantList audioFormats() const { return m_audioFormats; }
+    QVariantList audioLanguages() const { return m_audioLanguages; }
+    QString audioLanguage() const { return m_audioLanguage; }
     int videoItag() const { return m_videoItag; }
     int audioItag() const { return m_audioItag; }
 
@@ -77,7 +84,8 @@ private:
 
     void readDetails(const QJsonObject &response);
     void storeFormats(const innertube::StreamChoice &choice);
-    QVariantList m_videoFormats, m_audioFormats;
+    QVariantList m_videoFormats, m_audioFormats, m_audioLanguages;
+    QString m_audioLanguage, m_wantAudioLanguage;
     int m_videoItag = 0, m_audioItag = 0;
     int m_wantVideoItag = 0, m_wantAudioItag = 0;
     QVariantMap m_details;

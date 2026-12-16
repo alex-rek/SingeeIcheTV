@@ -22,17 +22,21 @@ FocusScope {
     function focusContent() { rows.forceActiveFocus() }
     function reload() { feed.load() } // works signed out too: the sections are public, only the recommendations are personal
 
+    // The home feed is personal; signed out, a page that names a public section shows that instead.
+    property string signedOutTopicId: ""
+    readonly property string feedTopicId: page.topicId.length === 0 && !page.auth.signedIn ? page.signedOutTopicId : page.topicId
+
     FeedController {
         id: feed
-        kind: page.topicId === "kids" ? FeedController.Kids : page.topicId.length > 0 ? FeedController.Topic : FeedController.Home
-        topicId: page.topicId
+        kind: page.feedTopicId === "kids" ? FeedController.Kids : page.feedTopicId.length > 0 ? FeedController.Topic : FeedController.Home
+        topicId: page.feedTopicId
         auth: page.auth
     }
 
     Connections {
         target: page.auth
         function onAccountSwitched() { feed.clear(); if (page.active) feed.load() }
-        function onStateChanged() { if (page.auth.signedIn && page.active) feed.load() }
+        function onStateChanged() { if (page.auth.signedIn && page.active) { feed.clear(); feed.load() } }
     }
     // Deferred: a page that is active from the start would otherwise load before the feed has its account.
     onActiveChanged: if (active) Qt.callLater(() => { if (rows.count === 0 && !feed.busy) reload() })
@@ -49,7 +53,7 @@ FocusScope {
         text: feed.busy ? "Загрузка…"
             : feed.signInRequired ? "Войдите во вкладке «Аккаунт», чтобы видеть рекомендации"
             : feed.error.length > 0 ? feed.error
-            : page.topicId.length > 0 ? page.emptyText
+            : page.feedTopicId.length > 0 ? page.emptyText
             : "Нажмите Enter, чтобы загрузить"
     }
 

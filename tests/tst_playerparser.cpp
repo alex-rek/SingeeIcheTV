@@ -77,6 +77,33 @@ private slots:
         QVERIFY(choice.audioUrl.isEmpty());
     }
 
+    void picksTheWantedAudioLanguage()
+    {
+        const auto audio = [](int itag, const char *track, const char *name, bool isDefault, int bitrate) {
+            return QJsonObject{{"itag", itag}, {"url", QStringLiteral("https://x.invalid/%1").arg(itag)},
+                               {"mimeType", "audio/webm; codecs=\"opus\""}, {"bitrate", bitrate},
+                               {"audioTrack", QJsonObject{{"id", track}, {"displayName", name}, {"audioIsDefault", isDefault}}}};
+        };
+        const QJsonObject response{
+            {"playabilityStatus", QJsonObject{{"status", "OK"}}},
+            {"streamingData", QJsonObject{{"adaptiveFormats", QJsonArray{
+                QJsonObject{{"itag", 137}, {"url", "https://x.invalid/v"}, {"mimeType", "video/mp4; codecs=\"avc1.640028\""}, {"height", 1080}, {"bitrate", 3000000}},
+                audio(251, "en.4", "English original", true, 130000),
+                audio(252, "ru.10", "Russian", false, 128000),
+                audio(253, "de.10", "German", false, 128000)}}}}};
+
+        auto choice = innertube::chooseStreams(response);
+        QCOMPARE(choice.audioItag, 251); // the original track by default
+        QCOMPARE(choice.audioLanguages.size(), 3);
+        QCOMPARE(choice.audioLanguage, QStringLiteral("en"));
+
+        choice = innertube::chooseStreams(response, 1080, 0, 0, QStringLiteral("ru")); // by language code
+        QCOMPARE(choice.audioItag, 252);
+        QCOMPARE(choice.audioLanguage, QStringLiteral("ru"));
+        QCOMPARE(innertube::chooseStreams(response, 1080, 0, 0, QStringLiteral("de.10")).audioItag, 253); // by track id
+        QCOMPARE(innertube::chooseStreams(response, 1080, 0, 0, QStringLiteral("fr")).audioItag, 251); // not offered: original
+    }
+
     void readsSignatureTimestamp()
     {
         QCOMPARE(innertube::extractSignatureTimestamp(QStringLiteral("a={signatureTimestamp:20522001,x:1}")), 20522001);

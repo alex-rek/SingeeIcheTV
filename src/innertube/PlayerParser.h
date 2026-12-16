@@ -16,6 +16,15 @@ struct FormatInfo
     QString label; // "1080p, 25fps, 2.45Mbps, avc" / "0.16Mbps, opus"
 };
 
+// One audio language (dub) the video offers.
+struct AudioLanguage
+{
+    QString id;   // the track id, e.g. "ru.4" or "en-US.4"
+    QString lang; // its language code, "ru" / "en-US"
+    QString name; // as YouTube names it, e.g. "Russian"
+    bool isDefault = false; // the original-language track
+};
+
 // The streams chosen from an InnerTube /player response.
 struct StreamChoice
 {
@@ -36,6 +45,8 @@ struct StreamChoice
     int audioItag = 0;
     QList<FormatInfo> videoFormats; // every adaptive video / original-language audio stream with a plain URL
     QList<FormatInfo> audioFormats;
+    QList<AudioLanguage> audioLanguages; // empty when the video has a single, unnamed audio track
+    QString audioLanguage;               // language code of the chosen audio track ("" when unnamed)
 };
 
 // Picks one video and one audio stream from the adaptive formats. Video: the tallest stream not above maxHeight,
@@ -43,7 +54,10 @@ struct StreamChoice
 // original (default) language track, never an auto-dubbed one, opus before AAC, highest bitrate. Falls back to the
 // best progressive format when the response has no adaptive ones.
 // videoItag / audioItag, when not 0, pick that exact stream instead of the automatic choice.
-StreamChoice chooseStreams(const QJsonObject &playerResponse, int maxHeight = 1080, int videoItag = 0, int audioItag = 0);
+// audioLanguage (a track id or a language code such as "ru") picks that dub; without it, or when the video has no
+// such dub, the original-language track is used.
+StreamChoice chooseStreams(const QJsonObject &playerResponse, int maxHeight = 1080, int videoItag = 0, int audioItag = 0,
+                           const QString &audioLanguage = QString());
 
 // Reads the player script's "signatureTimestamp:12345" value (0 when absent). The player endpoint rejects requests
 // without it ("The page needs to be reloaded").

@@ -4,6 +4,8 @@
 #include "SettingsController.h"
 
 #include <QCommandLineParser>
+#include <QCoreApplication>
+#include <QDir>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QSettings>
@@ -30,6 +32,12 @@ int main(int argc, char *argv[])
     QGuiApplication::setDesktopFileName(QStringLiteral("singeeichetv"));
     QGuiApplication::setApplicationVersion(QStringLiteral(SINGEEICHETV_VERSION));
     QGuiApplication::setOrganizationName(QStringLiteral("Artic Fox Apps"));
+
+    // Portable mode: a "portable.txt" next to the executable keeps the settings, the sign-in and the caches in a
+    // "data" folder beside it instead of the user profile, so the folder can be moved or run from a USB stick.
+    const QDir appDir(QCoreApplication::applicationDirPath());
+    if (appDir.exists(QStringLiteral("portable.txt")))
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, appDir.filePath(QStringLiteral("data")));
 
     // The app used to be called SmartIche: carry its settings (accounts, preferences) over once.
     {

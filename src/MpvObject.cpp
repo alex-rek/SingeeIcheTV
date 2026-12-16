@@ -4,6 +4,9 @@
 #include "MpvObject.h"
 #include "SettingsController.h"
 
+#include <QCoreApplication>
+#include <QDir>
+#include <QFileInfo>
 #include <QMetaObject>
 #include <QOpenGLContext>
 #include <QOpenGLFramebufferObject>
@@ -163,6 +166,15 @@ MpvObject::MpvObject(QQuickItem *parent) : QQuickFramebufferObject(parent)
     // YouTube URLs are resolved by mpv's ytdl hook (yt-dlp) until the native InnerTube client lands.
     // SINGEEICHETV_NO_YTDL=1 disables the fallback entirely, to test the native stream path on its own.
     mpv_set_option_string(m_mpv, "ytdl", qEnvironmentVariableIsSet("SINGEEICHETV_NO_YTDL") ? "no" : "yes");
+    // A yt-dlp shipped next to the application (the Windows zip does this) wins over one in PATH.
+    for (const char *name : {"yt-dlp.exe", "yt-dlp"}) {
+        const QString bundled = QDir(QCoreApplication::applicationDirPath()).filePath(QString::fromLatin1(name));
+        if (QFileInfo::exists(bundled)) {
+            const QByteArray opt = "ytdl_hook-ytdl_path=" + QDir::toNativeSeparators(bundled).toUtf8();
+            mpv_set_option_string(m_mpv, "script-opts", opt.constData());
+            break;
+        }
+    }
     // AV1 is skipped: it is rarely hardware decoded on TV boxes and very heavy in software.
     // SINGEEICHETV_YTDL_FORMAT overrides the selector for debugging.
     QByteArray format = qgetenv("SINGEEICHETV_YTDL_FORMAT");

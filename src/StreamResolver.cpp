@@ -11,6 +11,7 @@
 #include "innertube/PlayerParser.h"
 #include "innertube/TvClient.h"
 
+#include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDebug>
 #include <QDir>
@@ -69,16 +70,21 @@ void StreamResolver::storeFormats(const innertube::StreamChoice &choice)
     m_audioFormats.clear();
     for (const auto &f : choice.videoFormats) m_videoFormats << QVariantMap{{"itag", f.itag}, {"label", f.label}};
     for (const auto &f : choice.audioFormats) m_audioFormats << QVariantMap{{"itag", f.itag}, {"label", f.label}};
+    m_audioLanguages.clear();
+    for (const auto &l : choice.audioLanguages)
+        m_audioLanguages << QVariantMap{{"id", l.id}, {"lang", l.lang}, {"name", l.name}, {"isDefault", l.isDefault}};
+    m_audioLanguage = choice.audioLanguage;
     m_videoItag = choice.videoItag;
     m_audioItag = choice.audioItag;
     emit formatsChanged();
 }
 
-void StreamResolver::resolve(const QString &videoId, int maxHeight, int videoItag, int audioItag)
+void StreamResolver::resolve(const QString &videoId, int maxHeight, int videoItag, int audioItag, const QString &audioLanguage)
 {
     cancel();
     m_wantVideoItag = videoItag;
     m_wantAudioItag = audioItag;
+    m_wantAudioLanguage = audioLanguage;
     m_videoId = videoId;
     m_maxHeight = maxHeight;
     m_lastError.clear();
@@ -89,15 +95,18 @@ void StreamResolver::resolve(const QString &videoId, int maxHeight, int videoIta
         m_captionTracks.clear();
         emit detailsChanged();
     }
-#ifndef Q_OS_WIN
     // Signed out, YouTube refuses the direct stream URLs beyond the first megabytes (no PO token), so hand the video
-    // to mpv's yt-dlp hook right away. Windows builds do not ship yt-dlp and keep trying the direct streams.
-    if (!m_auth || !m_auth->signedIn()) {
+    // to mpv's yt-dlp hook right away. Windows has no system yt-dlp: only when the zip's copy sits next to the exe.
+#ifdef Q_OS_WIN
+    const bool haveYtDlp = QFileInfo::exists(QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("yt-dlp.exe")));
+#else
+    const bool haveYtDlp = true;
+#endif
+    if (haveYtDlp && (!m_auth || !m_auth->signedIn())) {
         finish(false);
         QMetaObject::invokeMethod(this, [this]() { emit failed(QStringLiteral("signed out: using yt-dlp")); }, Qt::QueuedConnection);
         return;
     }
-#endif
     finish(true);
 
     // The title comes from oEmbed, a small unauthenticated request that runs alongside stream resolution.
@@ -246,7 +255,10 @@ void StreamResolver::withSignatureTimestamp(const std::function<void(int)> &done
 
 QString StreamResolver::cacheFile(const QString &playerPath) const
 {
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/player");
+    const QDir appDir(QCoreApplication::applicationDirPath());
+    const QString dir = appDir.exists(QStringLiteral("portable.txt")) // portable mode, see main.cpp
+        ? appDir.filePath(QStringLiteral("data/cache/player"))
+        : QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/player");
     const QString key = QString::fromLatin1(QCryptographicHash::hash(playerPath.toUtf8(), QCryptographicHash::Sha1).toHex());
     return dir + QLatin1Char('/') + key + QStringLiteral(".json");
 }
@@ -384,7 +396,7 @@ void StreamResolver::postTvPlayer(const QString &token, int signatureTimestamp)
                 m_token = token;
                 if (m_live && tryHls(response))
                     return;
-                const innertube::StreamChoice choice = m_live ? innertube::StreamChoice{} : innertube::chooseStreams(response, m_maxHeight, m_wantVideoItag, m_wantAudioItag);
+                const innertube::StreamChoice choice = m_live ? innertube::StreamChoice{} : innertube::chooseStreams(response, m_maxHeight, m_wantVideoItag, m_wantAudioItag, m_wantAudioLanguage);
                 if (choice.ok) storeFormats(choice);
                 if (!choice.ok) {
                     m_lastError = m_live ? QStringLiteral("No HLS manifest from the TV client") : choice.error;
@@ -496,7 +508,7 @@ void StreamResolver::attempt(int clientIndex)
         const QJsonObject response = QJsonDocument::fromJson(reply->readAll()).object();
         if (tryHls(response))
             return;
-        const innertube::StreamChoice choice = innertube::chooseStreams(response, m_maxHeight, m_wantVideoItag, m_wantAudioItag);
+        const innertube::StreamChoice choice = innertube::chooseStreams(response, m_maxHeight, m_wantVideoItag, m_wantAudioItag, m_wantAudioLanguage);
         if (choice.ok) storeFormats(choice);
         if (!choice.ok) {
             m_lastError = choice.error;

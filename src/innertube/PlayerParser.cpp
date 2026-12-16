@@ -46,14 +46,57 @@ int audioCodecRank(const QString &codec, const QJsonObject &format)
     return 0;
 }
 
-bool isOriginalAudio(const QJsonObject &format)
+QString langOfTrack(const QString &trackId)
+{
+    return trackId.section('.', 0, 0);
+}
+
+// The dubs the audio formats offer (one entry per track id, dynamic-range-compressed copies left out).
+QList<AudioLanguage> audioLanguagesOf(const QJsonArray &formats)
+{
+    QList<AudioLanguage> out;
+    for (const QJsonValue &value : formats) {
+        const QJsonObject f = value.toObject();
+        if (!f.value("mimeType").toString().startsWith(QLatin1String("audio/")) || f.value("isDrc").toBool())
+            continue;
+        const QJsonObject track = f.value("audioTrack").toObject();
+        const QString id = track.value("id").toString();
+        if (id.isEmpty())
+            continue;
+        const bool known = std::any_of(out.cbegin(), out.cend(), [&](const AudioLanguage &l) { return l.id == id; });
+        if (known)
+            continue;
+        QString name = track.value("displayName").toString();
+        out.append({id, langOfTrack(id), name.isEmpty() ? id : name, track.value("audioIsDefault").toBool()});
+    }
+    return out;
+}
+
+// The track to play: the wanted dub when the video has it (matched by track id or language code), else the original.
+const AudioLanguage *pickLanguage(const QList<AudioLanguage> &languages, const QString &want)
+{
+    if (!want.isEmpty()) {
+        for (const AudioLanguage &l : languages)
+            if (l.id == want)
+                return &l;
+        for (const AudioLanguage &l : languages)
+            if (l.lang == want)
+                return &l;
+    }
+    for (const AudioLanguage &l : languages)
+        if (l.isDefault)
+            return &l;
+    return languages.isEmpty() ? nullptr : &languages.first();
+}
+
+bool isChosenAudio(const QJsonObject &format, const AudioLanguage *language)
 {
     if (format.value("isDrc").toBool())
         return false; // dynamic-range-compressed copy of the same track
     const QJsonObject track = format.value("audioTrack").toObject();
-    if (track.isEmpty())
+    if (track.isEmpty() || !language)
         return true;
-    return track.value("audioIsDefault").toBool();
+    return track.value("id").toString() == language->id;
 }
 
 int heightOf(const QJsonObject &format)
@@ -66,7 +109,8 @@ int heightOf(const QJsonObject &format)
 
 } // namespace
 
-StreamChoice chooseStreams(const QJsonObject &response, int maxHeight, int wantVideoItag, int wantAudioItag)
+StreamChoice chooseStreams(const QJsonObject &response, int maxHeight, int wantVideoItag, int wantAudioItag,
+                           const QString &wantLanguage)
 {
     StreamChoice out;
 
@@ -88,9 +132,15 @@ StreamChoice chooseStreams(const QJsonObject &response, int maxHeight, int wantV
         return out;
     }
 
+    const QJsonArray adaptive = streaming.value("adaptiveFormats").toArray();
+    out.audioLanguages = audioLanguagesOf(adaptive);
+    const AudioLanguage *language = pickLanguage(out.audioLanguages, wantLanguage);
+    if (language)
+        out.audioLanguage = language->lang;
+
     QJsonObject bestVideo;
     QJsonObject bestAudio;
-    for (const QJsonValue &value : streaming.value("adaptiveFormats").toArray()) {
+    for (const QJsonValue &value : adaptive) {
         const QJsonObject f = value.toObject();
         if (f.value("url").toString().isEmpty())
             continue; // ciphered formats are not supported (the Android client does not return any)
@@ -117,7 +167,7 @@ StreamChoice chooseStreams(const QJsonObject &response, int maxHeight, int wantV
             if (key(h, rank, f) > key(bh, bestRank, bestVideo))
                 bestVideo = f;
         } else if (mime.startsWith(QLatin1String("audio/"))) {
-            if (!isOriginalAudio(f))
+            if (!isChosenAudio(f, language))
                 continue;
             out.audioFormats.append({f.value("itag").toInt(), QStringLiteral("%1Mbps, %2").arg(f.value("bitrate").toInt() / 1e6, 0, 'f', 2).arg(codecOf(f))});
             if (wantAudioItag > 0) {

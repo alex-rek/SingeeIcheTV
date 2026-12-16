@@ -92,7 +92,7 @@ Window {
         root.playing = true
         root.currentId = videoId
         player.setSpeed(Number(root.settingValue("defaultSpeed")))
-        resolver.resolve(videoId, root.maxHeightNow())
+        resolver.resolve(videoId, root.maxHeightNow(), 0, 0, root.audioLangPref)
         playerKeys.zone = 1
         playerKeys.btn1 = 0
         playerKeys.btn2 = 0
@@ -104,7 +104,7 @@ Window {
     // The video played to its end: do what the Playback mode setting says (the repeat button overrides it).
     function replayCurrent() {
         root.resumeAt = 0
-        resolver.resolve(root.currentId, root.maxHeightNow(), root.videoItagOverride, root.audioItagOverride)
+        resolver.resolve(root.currentId, root.maxHeightNow(), root.videoItagOverride, root.audioItagOverride, root.audioLangPref)
     }
     function playbackEnded() {
         skipPromptTo = 0
@@ -180,6 +180,7 @@ Window {
             { id: "quality", label: "Качество", value: root.maxHeightNow() + "p" },
             { id: "speed", label: "Скорость", value: player.speed + "x" },
             { id: "subs", label: "Субтитры", value: "" },
+            { id: "lang", label: "Язык видео", value: root.currentLanguageName() },
             { id: "vfmt", label: "Видеоформат", value: root.currentFormatLabel("v") },
             { id: "afmt", label: "Аудиоформат", value: root.currentFormatLabel("a") },
             { id: "zoom", label: "Видео зум", value: root.zoomLabel() },
@@ -215,6 +216,22 @@ Window {
     // Exact streams picked in the panel (itags from resolver.videoFormats / audioFormats); 0 = automatic.
     property int videoItagOverride: 0
     property int audioItagOverride: 0
+    // Audio language ("ru", ...) chosen under "Язык видео"; kept for the following videos of this run, "" = original.
+    property string audioLangPref: ""
+    function currentLanguageName() {
+        for (const l of resolver.audioLanguages) if (l.lang === resolver.audioLanguage) return l.name
+        return ""
+    }
+    function languagePage() {
+        const items = []
+        const langs = resolver.audioLanguages
+        var original = ""
+        for (const l of langs) if (l.isDefault) original = l.name
+        if (langs.length > 1) items.push({ id: "l:", label: "Оригинал" + (original.length > 0 ? " (" + original + ")" : ""), check: root.audioLangPref === "" })
+        for (const l of langs) items.push({ id: "l:" + l.lang, label: l.name, check: root.audioLangPref !== "" && l.lang === resolver.audioLanguage })
+        if (langs.length <= 1) items.push({ id: "l:none", label: "У этого видео нет других языков" })
+        return { title: "Язык видео", items: items }
+    }
     function currentFormatLabel(kind) {
         const list = kind === "v" ? resolver.videoFormats : resolver.audioFormats
         const cur = kind === "v" ? resolver.videoItag : resolver.audioItag
@@ -420,13 +437,22 @@ Window {
         if (id === "quality") pushPage(qualityPage())
         else if (id === "speed") pushPage(speedPage())
         else if (id === "subs") pushPage(subsPage())
+        else if (id === "lang") pushPage(languagePage())
+        else if (id === "l:none") panelBack()
+        else if (id.startsWith("l:")) {
+            root.audioLangPref = id.substring(2)
+            root.audioItagOverride = 0 // an itag belongs to one language
+            root.resumeAt = player.position
+            resolver.resolve(root.currentId, root.maxHeightNow(), root.videoItagOverride, 0, root.audioLangPref)
+            root.closePanel()
+        }
         else if (id === "vfmt") pushPage(formatPage("v"))
         else if (id === "afmt") pushPage(formatPage("a"))
         else if (id.startsWith("f:")) {
             const parts = id.split(":")
             if (parts[1] === "v") root.videoItagOverride = Number(parts[2]); else root.audioItagOverride = Number(parts[2])
             root.resumeAt = player.position
-            resolver.resolve(root.currentId, root.maxHeightNow(), root.videoItagOverride, root.audioItagOverride)
+            resolver.resolve(root.currentId, root.maxHeightNow(), root.videoItagOverride, root.audioItagOverride, root.audioLangPref)
             root.closePanel()
         }
         else if (id === "zoom") pushPage(zoomPage())
@@ -438,7 +464,7 @@ Window {
             root.qualityOverride = parseInt(id.substring(2))
             root.videoItagOverride = 0
             root.resumeAt = player.position
-            resolver.resolve(root.currentId, root.qualityOverride, 0, root.audioItagOverride)
+            resolver.resolve(root.currentId, root.qualityOverride, 0, root.audioItagOverride, root.audioLangPref)
             root.closePanel()
         } else if (id.startsWith("s:")) {
             player.setSpeed(parseFloat(id.substring(2)))
@@ -576,6 +602,10 @@ Window {
         onTitleKnown: (title) => player.setTitle(title)
         onFailed: (message) => {
             console.warn("Stream resolver failed (" + message + "), falling back to yt-dlp")
+            // yt-dlp picks the audio of the language chosen under "Язык видео" when the video has it.
+            const cap = "[height<=?1080][vcodec!*=av01]"
+            const lang = root.audioLangPref.length > 0 ? "bestvideo" + cap + "+bestaudio[language^=" + root.audioLangPref.split("-")[0] + "]/" : ""
+            player.setOption("ytdl-format", lang + "bestvideo" + cap + "+bestaudio/best[height<=?1080]")
             player.play("https://www.youtube.com/watch?v=" + root.currentId)
         }
     }
@@ -1184,6 +1214,8 @@ Window {
                     visible: root.tab === 1
                     auth: account
                     active: root.tab === 1
+                    signedOutTopicId: "FEtopics_news"
+                    emptyText: "Нет новостей"
                     onPlayRequested: (id, queue) => root.playVideo(id, queue)
                     onNavRequested: header.forceActiveFocus()
                     onSidebarRequested: root.openSidebar()
@@ -1422,7 +1454,7 @@ Window {
         onTriggered: {
             // A YouTube link or bare video id goes through the resolver; any other URL plays as given.
             var m = /^(?:https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/))?([\w-]{11})(?:[&?].*)?$/.exec(startUrl)
-            if (m) { root.currentId = m[1]; root.useRelated(m[1]); resolver.resolve(m[1], root.maxHeightNow()) }
+            if (m) { root.currentId = m[1]; root.useRelated(m[1]); resolver.resolve(m[1], root.maxHeightNow(), 0, 0, root.audioLangPref) }
             else player.play(startUrl)
         }
     }
