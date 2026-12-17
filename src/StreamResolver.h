@@ -109,5 +109,6 @@ private:
     QString m_preprocessed;       // the solver's preprocessed form of it (fast to load)
     NSigSolver m_solver;
     bool m_rawSolving = false; // a slow solve on the full player script is in progress
+    bool m_primed = false;     // the solver has the current player compiled, so a video's n values decode at once
     QList<QPair<QStringList, NSigSolver::Done>> m_solveWaiters;
 };

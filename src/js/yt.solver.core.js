@@ -744,9 +744,16 @@ var jsc = (function (meriyah, astring) {
       generator: false,
     };
   }
+  // SingeeIcheTV: the prepared player is several megabytes; compiling it dominates a solve. Keep the last result, so a
+  // long-lived JS context (see NSigSolver.cpp) pays for it once per player instead of once per video.
+  let lastPreparedCode = null;
+  let lastPrepared = null;
   function getFromPrepared(code) {
+    if (code === lastPreparedCode) return lastPrepared;
     const resultObj = { n: null, sig: null };
     Function('_result', code)(resultObj);
+    lastPreparedCode = code;
+    lastPrepared = resultObj;
     return resultObj;
   }
   function multiTry(generators) {

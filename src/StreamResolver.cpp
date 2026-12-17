@@ -270,13 +270,18 @@ void StreamResolver::saveCache()
     const QString file = cacheFile(m_playerPath);
     QDir dir = QFileInfo(file).dir();
     dir.mkpath(QStringLiteral("."));
-    for (const QString &old : dir.entryList({QStringLiteral("*.json")}, QDir::Files)) // only the current player is useful
-        dir.remove(old);
     QSaveFile out(file); // atomic: a killed process must not leave a truncated cache behind
-    if (out.open(QIODevice::WriteOnly)) {
-        out.write(QJsonDocument(QJsonObject{{"sts", m_signatureTimestamp}, {"preprocessed", m_preprocessed}}).toJson(QJsonDocument::Compact));
-        out.commit();
-    }
+    if (!out.open(QIODevice::WriteOnly))
+        return;
+    out.write(QJsonDocument(QJsonObject{{"sts", m_signatureTimestamp}, {"preprocessed", m_preprocessed}}).toJson(QJsonDocument::Compact));
+    if (!out.commit())
+        return;
+    // YouTube serves a few player versions side by side (the TV page names a different one on some requests), so
+    // keeping only the latest would redo the slow first-time solve each time the other one comes up. Keep a few.
+    constexpr int kKeepPlayers = 4;
+    const QStringList cached = dir.entryList({QStringLiteral("*.json")}, QDir::Files, QDir::Time); // newest first
+    for (int i = kKeepPlayers; i < cached.size(); ++i)
+        dir.remove(cached.at(i));
 }
 
 void StreamResolver::solveN(const QStringList &challenges, const NSigSolver::Done &done)
@@ -299,6 +304,8 @@ void StreamResolver::solveN(const QStringList &challenges, const NSigSolver::Don
                                    solveN(w.first, w.second);
                            });
                        }
+                       if (!solved.isEmpty())
+                           m_primed = true;
                        if (!pre && !preprocessed.isEmpty()) {
                            m_preprocessed = preprocessed;
                            m_playerJs.clear(); // the big script is no longer needed
@@ -308,6 +315,7 @@ void StreamResolver::solveN(const QStringList &challenges, const NSigSolver::Don
                            QFile::remove(cacheFile(m_playerPath));
                            m_preprocessed.clear();
                            m_signatureTimestamp = 0;
+                           m_primed = false;
                        }
                        done(solved, error, preprocessed);
                    });
@@ -315,12 +323,15 @@ void StreamResolver::solveN(const QStringList &challenges, const NSigSolver::Don
 
 void StreamResolver::warmUp()
 {
-    if (m_busy || !m_auth || !m_auth->signedIn() || !m_preprocessed.isEmpty())
+    if (m_busy || !m_auth || !m_auth->signedIn() || m_primed)
         return;
     withSignatureTimestamp(
         [this](int) {
-            if (m_busy || !m_preprocessed.isEmpty() || m_playerJs.isEmpty())
-                return; // already cached, or a video is being resolved and will do this itself
+            if (m_busy || m_primed || (m_preprocessed.isEmpty() && m_playerJs.isEmpty()))
+                return; // a video is being resolved and will do this itself
+            // First start after a player update: the full script is solved once (seconds) and cached on disk. Later
+            // starts only load the cached form; solving a dummy value then makes the solver compile it now, so the
+            // first video does not wait for that.
             solveN({QStringLiteral("0123456789abcdef")}, [](const QHash<QString, QString> &, const QString &, const QString &) {});
         },
         [](const QString &) {});
