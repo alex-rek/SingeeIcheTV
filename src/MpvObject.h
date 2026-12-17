@@ -46,7 +46,6 @@ public:
     Q_INVOKABLE void stop();
     Q_INVOKABLE void togglePause();
     Q_INVOKABLE void seekRelative(double seconds);
-    Q_INVOKABLE void addVolume(int delta);
     Q_INVOKABLE void setSpeed(double speed);
     Q_INVOKABLE void setOption(const QString &name, const QString &value); // any mpv property, e.g. sub-scale
     Q_INVOKABLE void setTitle(const QString &title);

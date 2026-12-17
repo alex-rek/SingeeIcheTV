@@ -64,7 +64,7 @@ Requirements: Visual Studio 2022 Build Tools, Ninja, Qt 6.5+ (MSVC), an `mpv-dev
 | Any page | Esc / Back | one level up; at the top level exits per Settings → General → Exit |
 | Video card | Menu or `C` | open the channel |
 | Player | Left / Right | seek (step in Settings) |
-| Player | Up / Down | volume, or move between the button rows when the panel is shown |
+| Player | Up / Down | show the player controls; with the panel shown, move between the button rows |
 | Player | Enter / Space | pause, activate the selected button |
 | Player | `F` | fullscreen |
 | Player | Esc / Back | close the panel, then stop and return to the cards |

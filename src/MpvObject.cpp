@@ -360,11 +360,6 @@ void MpvObject::seekRelative(double seconds)
     command({QStringLiteral("seek"), QString::number(seconds), QStringLiteral("relative")});
 }
 
-void MpvObject::addVolume(int delta)
-{
-    command({QStringLiteral("add"), QStringLiteral("volume"), QString::number(delta)});
-}
-
 void MpvObject::setOption(const QString &name, const QString &value)
 {
     command({QStringLiteral("set"), name, value});

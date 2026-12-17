@@ -686,7 +686,6 @@ Window {
         visible: root.playing
 
         property bool uiVisible: true
-        property bool volumeShown: false
         property bool loopOn: false
         property int zone: 1        // 0 = upper button row, 1 = progress bar (Left/Right seek), 2 = lower button row
         property int btn1: 0
@@ -716,8 +715,6 @@ Window {
         ]
 
         function showUi() { uiVisible = true; hideTimer.restart() }
-        function showVolume() { volumeShown = true; volumeTimer.restart() }
-        function bumpVolume(delta) { player.addVolume(delta); showVolume() }
 
         function cycleSpeed() {
             var i = 1
@@ -776,7 +773,6 @@ Window {
                 playerKeys.zone = 1
             }
         }
-        Timer { id: volumeTimer; interval: 1500; onTriggered: playerKeys.volumeShown = false }
 
         Keys.onPressed: (event) => {
             var panelUp = uiVisible || player.paused
@@ -794,19 +790,17 @@ Window {
                 else player.seekRelative(Number(root.settingValue("seekStep")))
                 showUi(); break
             case Qt.Key_Up:
-                if (!panelUp || zone === 0) bumpVolume(5)
-                else { zone = zone - 1; showUi() }
-                break
+                // With the panel hidden, Up and Down only call it; the volume is left to the system.
+                if (panelUp && zone > 0) zone = zone - 1
+                showUi(); break
             case Qt.Key_Down:
-                if (!panelUp) bumpVolume(-5)
-                else if (zone < 2) { zone = zone + 1; showUi() }
-                else if (zone === 2 && root.queueModel !== null && root.queueModel.size() > 0) {
+                if (panelUp && zone < 2) zone = zone + 1
+                else if (panelUp && zone === 2 && root.queueModel !== null && root.queueModel.size() > 0) {
                     // Down from the lower row lifts the cards of the section the video came from, like SmartTube.
                     cards.currentIndex = Math.max(0, root.queueModel.indexOfVideo(root.currentId) + 1)
-                    zone = 3; showUi()
+                    zone = 3
                 }
-                else showUi()
-                break
+                showUi(); break
             case Qt.Key_Return:
             case Qt.Key_Enter:
             case Qt.Key_Space:
@@ -1043,49 +1037,6 @@ Window {
                         }
                     }
                 }
-            }
-        }
-
-        // Vertical volume slider on the right edge.
-        Rectangle {
-            anchors { right: parent.right; rightMargin: 24; verticalCenter: parent.verticalCenter }
-            width: 56
-            height: 360
-            radius: 28
-            color: "#d9202225"
-            opacity: playerKeys.volumeShown ? 1 : 0
-            visible: opacity > 0
-            Behavior on opacity { NumberAnimation { duration: 150 } }
-
-            readonly property real frac: Math.max(0, Math.min(1, player.volume / 100))
-
-            Text {
-                anchors { top: parent.top; topMargin: 14; horizontalCenter: parent.horizontalCenter }
-                color: "white"
-                font.pixelSize: 20
-                text: Math.round(parent.frac * 15)
-            }
-            Rectangle {
-                anchors { top: parent.top; topMargin: 64; bottom: parent.bottom; bottomMargin: 64; horizontalCenter: parent.horizontalCenter }
-                width: 4
-                color: "#555a60"
-                Rectangle {
-                    anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
-                    height: parent.height * parent.parent.frac
-                    color: "white"
-                }
-                Rectangle {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    y: parent.height * (1 - parent.parent.frac) - 11
-                    width: 22; height: 22; radius: 11
-                    color: "white"
-                }
-            }
-            Image {
-                anchors { bottom: parent.bottom; bottomMargin: 12; horizontalCenter: parent.horizontalCenter }
-                width: 30; height: 30
-                sourceSize: Qt.size(60, 60)
-                source: "icons/" + (player.muted || player.volume === 0 ? "action_sound_off" : "action_sound_on") + ".png"
             }
         }
     }
