@@ -46,9 +46,9 @@ FocusScope {
             color: "white"
             font.pixelSize: 30
             font.bold: true
-            text: page.auth.signedIn ? (page.profile && page.profile.name.length > 0 ? "Вы вошли как " + page.profile.name : "Вы вошли в аккаунт")
-                : page.waiting ? "Откройте эту страницу на телефоне или компьютере"
-                : "Вход в YouTube"
+            text: page.auth.signedIn ? (page.profile && page.profile.name.length > 0 ? Loc.t("Вы вошли как ") + page.profile.name : Loc.t("Вы вошли в аккаунт"))
+                : page.waiting ? Loc.t("Откройте эту страницу на телефоне или компьютере")
+                : Loc.t("Вход в YouTube")
         }
 
         Text {
@@ -78,10 +78,10 @@ FocusScope {
             color: page.auth.state === AuthController.Failed ? "#ff6b6b" : "#aaaaaa"
             font.pixelSize: 20
             text: page.auth.state === AuthController.Failed ? page.auth.error
-                : page.waiting ? "Введите там код и подтвердите. Эта страница продолжит сама."
-                : page.busy ? "Связываемся с YouTube…"
-                : page.auth.signedIn ? "Главная, подписки и библиотека теперь доступны."
-                : "SingeeIcheTV входит по коду, как приложение YouTube для телевизора. Пароль Google здесь не вводится."
+                : page.waiting ? Loc.t("Введите там код и подтвердите. Эта страница продолжит сама.")
+                : page.busy ? Loc.t("Связываемся с YouTube…")
+                : page.auth.signedIn ? Loc.t("Главная, подписки и библиотека теперь доступны.")
+                : Loc.t("SingeeIcheTV входит по коду, как приложение YouTube для телевизора. Пароль Google здесь не вводится.")
         }
 
         Rectangle {
@@ -100,10 +100,10 @@ FocusScope {
                 anchors.centerIn: parent
                 color: "white"
                 font.pixelSize: 22
-                text: page.auth.signedIn ? "Выйти"
-                    : page.waiting || page.busy ? "Отмена"
-                    : page.auth.state === AuthController.Failed ? "Повторить"
-                    : "Войти"
+                text: page.auth.signedIn ? Loc.t("Выйти")
+                    : page.waiting || page.busy ? Loc.t("Отмена")
+                    : page.auth.state === AuthController.Failed ? Loc.t("Повторить")
+                    : Loc.t("Войти")
             }
 
             function act() {
@@ -161,7 +161,7 @@ FocusScope {
             color: "white"
             font.pixelSize: 30
             font.bold: true
-            text: "Аккаунты"
+            text: Loc.t("Аккаунты")
         }
 
         Keys.onUpPressed: (event) => {
@@ -199,16 +199,16 @@ FocusScope {
                 color: rowItem.modelData.kind === "signout" ? "#ff8a80" : "white"
                 font.pixelSize: 26
                 text: rowItem.modelData.kind === "account"
-                          ? (rowItem.modelData.name.length > 0 ? rowItem.modelData.name : "Аккаунт")
-                    : rowItem.modelData.kind === "add" ? "Добавить аккаунт"
-                    : "Выйти из текущего аккаунта"
+                          ? (rowItem.modelData.name.length > 0 ? rowItem.modelData.name : Loc.t("Аккаунт"))
+                    : rowItem.modelData.kind === "add" ? Loc.t("Добавить аккаунт")
+                    : Loc.t("Выйти из текущего аккаунта")
             }
             Text {
                 visible: rowItem.modelData.kind === "account" && rowItem.modelData.active
                 anchors { right: parent.right; rightMargin: 24; verticalCenter: parent.verticalCenter }
                 color: "#3ea6ff"
                 font.pixelSize: 22
-                text: "Активный"
+                text: Loc.t("Активный")
             }
             TapHandler { onTapped: { acctList.currentIndex = rowItem.index; page.activateRow(rowItem.index) } }
         }

@@ -23,7 +23,7 @@ FocusScope {
         anchors { top: parent.top; left: parent.left; right: parent.right; leftMargin: 8; rightMargin: 8; topMargin: 8 }
         height: 52
         font.pixelSize: 22
-        placeholderText: "Поиск на YouTube"
+        placeholderText: Loc.t("Поиск на YouTube")
         color: "white"
         placeholderTextColor: "#888888"
         background: Rectangle {
@@ -49,7 +49,7 @@ FocusScope {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
         width: parent.width * 0.7
-        text: search.busy ? "Поиск…" : (search.error.length > 0 ? search.error : "Введите запрос и нажмите Enter")
+        text: search.busy ? Loc.t("Поиск…") : (search.error.length > 0 ? Loc.t(search.error) : Loc.t("Введите запрос и нажмите Enter"))
     }
 
     GridView {

@@ -124,6 +124,8 @@ void StreamResolver::resolve(const QString &videoId, int maxHeight, int videoIta
             emit titleKnown(title);
     });
 
+    if (viaYtDlp)
+        fetchDetailsAnonymously(videoId);
     if (viaYtDlp) { // the title above still arrives, so the player does not show the bare URL
         QMetaObject::invokeMethod(this, [this]() { emit failed(QStringLiteral("signed out: using yt-dlp")); }, Qt::QueuedConnection);
         return;
@@ -132,6 +134,29 @@ void StreamResolver::resolve(const QString &videoId, int maxHeight, int videoIta
         attemptTv();
     else
         attempt(0);
+}
+
+// yt-dlp plays the video, but the subtitle list and description come from the player response, which is otherwise only
+// read on the signed-in path. The Android client answers anonymously with the caption tracks.
+void StreamResolver::fetchDetailsAnonymously(const QString &videoId)
+{
+    const ClientProfile &p = profiles().first();
+    QJsonObject client{{"clientName", p.name}, {"clientVersion", p.version}, {"hl", "ru"}, {"gl", "US"}};
+    for (auto it = p.extra.begin(); it != p.extra.end(); ++it)
+        client.insert(it.key(), it.value());
+    const QJsonObject body{{"context", QJsonObject{{"client", client}}}, {"videoId", videoId}, {"contentCheckOk", true}, {"racyCheckOk", true}};
+    QNetworkRequest request(QUrl(QStringLiteral("https://www.youtube.com/youtubei/v1/player?prettyPrint=false")));
+    request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
+    request.setHeader(QNetworkRequest::UserAgentHeader, QString::fromLatin1(p.userAgent));
+    request.setRawHeader("X-YouTube-Client-Name", QByteArray::number(p.nameId));
+    request.setRawHeader("X-YouTube-Client-Version", p.version);
+    QNetworkReply *reply = m_network.post(request, QJsonDocument(body).toJson(QJsonDocument::Compact));
+    connect(reply, &QNetworkReply::finished, this, [this, reply, videoId]() {
+        reply->deleteLater();
+        if (reply->error() != QNetworkReply::NoError || videoId != m_videoId)
+            return;
+        readDetails(QJsonDocument::fromJson(reply->readAll()).object());
+    });
 }
 
 void StreamResolver::setAuth(AuthController *auth)

@@ -10,8 +10,8 @@ FocusScope {
     required property AuthController auth
     property bool active: false
     property int kind: FeedController.Subscriptions
-    property string emptyText: "Нет видео"
-    property string signInText: "Войдите во вкладке «Аккаунт», чтобы увидеть этот раздел"
+    property string emptyText: Loc.t("Нет видео")
+    property string signInText: Loc.t("Войдите во вкладке «Аккаунт», чтобы увидеть этот раздел")
     readonly property bool inPlaylist: feed.browseId.length > 0 && fixedBrowseId.length === 0
     // A page that shows one channel (browse id UC...) and hands control back with closeRequested().
     property string fixedBrowseId: ""
@@ -72,7 +72,7 @@ FocusScope {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
         width: parent.width * 0.7
-        text: feed.busy ? "Загрузка…"
+        text: feed.busy ? Loc.t("Загрузка…")
             : feed.signInRequired || !page.auth.signedIn ? page.signInText
             : feed.error.length > 0 ? feed.error
             : page.emptyText
@@ -112,7 +112,7 @@ FocusScope {
                 id: subText
                 anchors.centerIn: parent
                 color: "white"; font.pixelSize: 22; font.bold: true
-                text: subBtn.on ? "Вы подписаны" : "Подписаться"
+                text: subBtn.on ? Loc.t("Вы подписаны") : Loc.t("Подписаться")
             }
             function toggle() { feed.setSubscribed(!subBtn.on) }
             Keys.onReturnPressed: toggle()

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(SingeeIcheTV VERSION 0.3.8 LANGUAGES CXX)
+project(SingeeIcheTV VERSION 0.3.9 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -52,8 +52,15 @@ else()
     qt_add_executable(singeeichetv src/main.cpp)
 endif()
 
-set(SINGEEICHETV_QML Main SidePanel CardGlyph SearchPage HomePage GridPage ChannelsPage Avatar SettingsPage SignInPage VideoCard CardStyle)
-set_source_files_properties(qml/CardStyle.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+set(SINGEEICHETV_QML Main Loc SidePanel CardGlyph SearchPage HomePage GridPage ChannelsPage Avatar SettingsPage SignInPage VideoCard CardStyle)
+set_source_files_properties(qml/CardStyle.qml qml/Loc.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+
+# Interface translations (tools/gen_i18n.py).
+file(GLOB SINGEEICHETV_I18N_FILES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS i18n/*.json)
+foreach(tr IN LISTS SINGEEICHETV_I18N_FILES)
+    get_filename_component(tr_name ${tr} NAME)
+    set_source_files_properties(${tr} PROPERTIES QT_RESOURCE_ALIAS i18n/${tr_name})
+endforeach()
 set(SINGEEICHETV_QML_FILES)
 foreach(name IN LISTS SINGEEICHETV_QML)
     set_source_files_properties(qml/${name}.qml PROPERTIES QT_RESOURCE_ALIAS ${name}.qml)
@@ -135,6 +142,7 @@ qt_add_qml_module(singeeichetv
     RESOURCES
         ${SINGEEICHETV_ICON_FILES}
         ${SINGEEICHETV_JS_FILES}
+        ${SINGEEICHETV_I18N_FILES}
 )
 
 target_include_directories(singeeichetv PRIVATE src ${QUICKJS_INCLUDE_DIR})

@@ -48,7 +48,7 @@ Window {
     function updateClock() {
         var d = new Date()
         clockTime = Qt.formatTime(d, root.checkValue("time24") ? "h:mm" : "h:mm AP")
-        clockDate = d.toLocaleDateString(Qt.locale("ru_RU"), "ddd d MMM")
+        clockDate = d.toLocaleDateString(Loc.qtLocale, "ddd d MMM")
     }
     Timer { interval: 10000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.updateClock() }
 
@@ -179,7 +179,7 @@ Window {
     property bool addingToPlaylist: false
 
     function maxHeightNow() { return root.qualityOverride > 0 ? root.qualityOverride : appSettings.maxHeight }
-    function showToast(text) { skipToast.text = text; skipToastTimer.restart() }
+    function showToast(text) { skipToast.text = Loc.t(text); skipToastTimer.restart() }
 
     function openPanel(page) {
         root.panelStack = [page]
@@ -298,8 +298,8 @@ Window {
         const d = resolver.details
         var head = (d.title || player.mediaTitle) + "\n"
         if (d.author) head += d.author + "\n"
-        if (d.views) head += Number(d.views).toLocaleString(Qt.locale("ru_RU"), "f", 0) + " просмотров\n"
-        return { title: "Описание", text: head + "\n" + (d.description || "Описания нет.") }
+        if (d.views) head += Number(d.views).toLocaleString(Loc.qtLocale, "f", 0) + Loc.t(" просмотров") + "\n"
+        return { title: "Описание", text: head + "\n" + (d.description || Loc.t("Описания нет.")) }
     }
     function queuePage() {
         const items = []
@@ -771,6 +771,8 @@ Window {
 
     // Direct stream URLs from InnerTube; yt-dlp (through mpv's ytdl hook) is only the fallback.
     SettingsController { id: appSettings }
+    Binding { target: Loc; property: "language"; value: String(root.settingValue("language")) }
+    Connections { target: Loc; function onLanguageChanged() { root.updateClock() } }
     Binding { target: CardStyle; property: "multiline"; value: root.checkValue("card_multiline") }
     Binding { target: CardStyle; property: "scrollTitle"; value: root.checkValue("card_scroll") }
     Binding { target: CardStyle; property: "rounded"; value: root.checkValue("card_rounded") }
@@ -843,13 +845,13 @@ Window {
         onSegmentEntered: (label, to, action) => {
             if (action === "confirm") {
                 root.skipPromptTo = to
-                skipToast.text = "Пропустить «" + label + "»? Нажмите OK"
+                skipToast.text = Loc.t("Пропустить «") + Loc.t(label) + Loc.t("»? Нажмите OK")
                 skipToastTimer.restart()
                 return
             }
             player.seekAbsolute(to)
             if (action === "notify") {
-                skipToast.text = "Пропущено: " + label
+                skipToast.text = Loc.t("Пропущено: ") + Loc.t(label)
                 skipToastTimer.restart()
             }
         }
@@ -1078,7 +1080,7 @@ Window {
         Text {
             anchors.centerIn: parent
             visible: root.playing && player.duration <= 0
-            text: "Загрузка…"
+            text: Loc.t("Загрузка…")
             color: "#cccccc"
             font.pixelSize: 28
         }
@@ -1145,7 +1147,7 @@ Window {
                             anchors { left: parent.left; leftMargin: -20; bottom: parent.top; bottomMargin: 6 }
                             width: tip.width + 28; height: 34; radius: 17
                             color: "#e6555555"
-                            Text { id: tip; anchors.centerIn: parent; text: cell.modelData.label; color: "white"; font.pixelSize: 17 }
+                            Text { id: tip; anchors.centerIn: parent; text: Loc.t(cell.modelData.label); color: "white"; font.pixelSize: 17 }
                         }
                         TapHandler {
                             enabled: cell.modelData.on
@@ -1217,9 +1219,9 @@ Window {
                 anchors { right: parent.right; rightMargin: 76; bottom: parent.bottom; bottomMargin: 28 }
                 spacing: 2
                 Text { anchors.right: parent.right; color: "#bbbbbb"; font.pixelSize: 20; visible: root.checkValue("showRemaining")
-                       text: "Осталось: " + root.fmt(Math.max(0, player.duration - playerKeys.shownPos)) }
+                       text: Loc.t("Осталось: ") + root.fmt(Math.max(0, player.duration - playerKeys.shownPos)) }
                 Text { anchors.right: parent.right; color: "#bbbbbb"; font.pixelSize: 20; visible: root.checkValue("showEnding") && player.duration > 0
-                       text: "Закончится в " + Qt.formatTime(new Date(Date.now() + Math.max(0, player.duration - playerKeys.shownPos) / Math.max(0.1, player.speed) * 1000), "HH:mm") }
+                       text: Loc.t("Закончится в ") + Qt.formatTime(new Date(Date.now() + Math.max(0, player.duration - playerKeys.shownPos) / Math.max(0.1, player.speed) * 1000), "HH:mm") }
                 Text { anchors.right: parent.right; color: playerKeys.seekTarget >= 0 ? "#ffd54f" : "white"; font.pixelSize: 22
                        text: root.fmt(playerKeys.shownPos) + "  /  " + root.fmt(player.duration) }
             }
@@ -1272,7 +1274,7 @@ Window {
                     Text {
                         visible: card.playingNow
                         anchors.centerIn: thumb
-                        text: "Сейчас играет"
+                        text: Loc.t("Сейчас играет")
                         color: "white"
                         font.pixelSize: 18
                     }
@@ -1684,7 +1686,7 @@ Window {
                     Text {
                         x: sideItem.current ? 96 : 88
                         anchors.verticalCenter: parent.verticalCenter
-                        text: sideItem.modelData.name
+                        text: Loc.t(sideItem.modelData.name)
                         color: sideItem.current ? "white" : "#8c8c8c"
                         font.pixelSize: sideItem.current ? 32 : 28
                     }

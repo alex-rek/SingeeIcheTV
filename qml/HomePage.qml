@@ -10,7 +10,7 @@ FocusScope {
     required property AuthController auth
     property bool active: false
     property string topicId: ""   // a section of rows (live, sports, ...) instead of the home feed
-    property string emptyText: "Нажмите Enter, чтобы загрузить"
+    property string emptyText: Loc.t("Нажмите Enter, чтобы загрузить")
 
     signal playRequested(string videoId, var queue)
     signal navRequested()
@@ -51,11 +51,11 @@ FocusScope {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
         width: parent.width * 0.7
-        text: feed.busy ? "Загрузка…"
-            : feed.signInRequired ? "Войдите во вкладке «Аккаунт», чтобы видеть рекомендации"
+        text: feed.busy ? Loc.t("Загрузка…")
+            : feed.signInRequired ? Loc.t("Войдите во вкладке «Аккаунт», чтобы видеть рекомендации")
             : feed.error.length > 0 ? feed.error
             : page.feedTopicId.length > 0 ? page.emptyText
-            : "Нажмите Enter, чтобы загрузить"
+            : Loc.t("Нажмите Enter, чтобы загрузить")
     }
 
     ListView {

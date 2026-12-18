@@ -28,6 +28,7 @@ int main(int argc, char *argv[])
     if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_STYLE"))
         qputenv("QT_QUICK_CONTROLS_STYLE", "Basic");
 
+    qputenv("QML_XHR_ALLOW_FILE_READ", "1"); // Loc.qml reads its own translation tables from the resources
     QGuiApplication app(argc, argv);
     QGuiApplication::setApplicationName(QStringLiteral("SingeeIcheTV"));
     QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/qt/qml/SingeeIcheTV/icons/app_icon.png")));

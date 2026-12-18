@@ -47,7 +47,7 @@ FocusScope {
     Text {
         id: title
         anchors { top: parent.top; topMargin: 44; left: parent.left; leftMargin: 36; right: parent.right; rightMargin: 36 }
-        text: panel.page.title + (panel.isComments && panel.commentsTotal ? "  (" + panel.commentsTotal + ")" : "")
+        text: Loc.t(panel.page.title) + (panel.isComments && panel.commentsTotal ? "  (" + panel.commentsTotal + ")" : "")
         color: "white"
         font.pixelSize: 32
         font.bold: true
@@ -82,7 +82,7 @@ FocusScope {
                 spacing: 2
                 Text {
                     width: parent.width
-                    text: row.modelData.label
+                    text: Loc.t(row.modelData.label)
                     color: "white"
                     font.pixelSize: 26
                     wrapMode: Text.Wrap
@@ -92,7 +92,7 @@ FocusScope {
                 Text {
                     visible: text.length > 0
                     width: parent.width
-                    text: row.modelData.desc || (row.longValue ? row.valueStr : "")
+                    text: Loc.t(row.modelData.desc || (row.longValue ? row.valueStr : ""))
                     color: "#9a9a9a"
                     font.pixelSize: 19
                     wrapMode: Text.Wrap
@@ -104,7 +104,7 @@ FocusScope {
                 id: valueText
                 anchors { right: parent.right; rightMargin: 36; verticalCenter: parent.verticalCenter }
                 visible: row.modelData.check === undefined
-                text: row.longValue ? "" : row.valueStr
+                text: row.longValue ? "" : Loc.t(row.valueStr)
                 color: "#aaaaaa"
                 font.pixelSize: 24
             }
@@ -165,7 +165,7 @@ FocusScope {
             verticalAlignment: Text.AlignVCenter
             color: "#aaaaaa"
             font.pixelSize: 22
-            text: panel.commentsStatus
+            text: Loc.t(panel.commentsStatus)
         }
 
         delegate: Rectangle {
@@ -211,7 +211,7 @@ FocusScope {
         Text {
             id: body
             width: flick.width
-            text: panel.page.text || ""
+            text: Loc.t(panel.page.text || "")
             color: "#dddddd"
             wrapMode: Text.Wrap
             font.pixelSize: 22

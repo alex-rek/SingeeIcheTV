@@ -119,7 +119,7 @@ FocusScope {
                     fontSizeMode: Text.Fit
                     minimumPixelSize: 16
                     elide: Text.ElideRight
-                    text: card.modelData.name
+                    text: Loc.t(card.modelData.name)
                     color: card.current ? "#111111" : "white"
                     font.pixelSize: 22
                 }

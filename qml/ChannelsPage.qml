@@ -53,8 +53,8 @@ FocusScope {
         width: parent.width * 0.7
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
-        text: chipFeed.busy ? "Загрузка…" : !page.auth.signedIn ? "Войдите во вкладке «Аккаунт», чтобы увидеть свои каналы"
-            : chipFeed.error.length > 0 ? chipFeed.error : "Нет подписок"
+        text: chipFeed.busy ? Loc.t("Загрузка…") : !page.auth.signedIn ? Loc.t("Войдите во вкладке «Аккаунт», чтобы увидеть свои каналы")
+            : chipFeed.error.length > 0 ? chipFeed.error : Loc.t("Нет подписок")
     }
 
     ListView {
@@ -144,7 +144,7 @@ FocusScope {
             visible: grid.count === 0 && chips.count > 0
             color: videoFeed.error.length > 0 ? "#ff6b6b" : "#888888"
             font.pixelSize: 22
-            text: videoFeed.busy ? "Загрузка…" : videoFeed.error.length > 0 ? videoFeed.error : "Нет видео"
+            text: videoFeed.busy ? Loc.t("Загрузка…") : videoFeed.error.length > 0 ? Loc.t(videoFeed.error) : Loc.t("Нет видео")
         }
 
         delegate: VideoCard {

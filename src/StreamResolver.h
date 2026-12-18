@@ -85,6 +85,7 @@ private:
     void finish(bool busy);
 
     void readDetails(const QJsonObject &response);
+    void fetchDetailsAnonymously(const QString &videoId);
     void storeFormats(const innertube::StreamChoice &choice);
     QVariantList m_videoFormats, m_audioFormats, m_audioLanguages;
     QString m_audioLanguage, m_wantAudioLanguage, m_videoPreset;
