@@ -52,6 +52,7 @@ void SponsorBlockController::clear()
     ++m_generation;
     m_videoId.clear();
     m_lastSkipped.clear();
+    m_done.clear();
     if (!m_segments.isEmpty()) {
         m_segments.clear();
         emit segmentsChanged();
@@ -80,6 +81,14 @@ void SponsorBlockController::load(const QString &videoId)
     });
 }
 
+QVariantList SponsorBlockController::segments() const
+{
+    QVariantList list;
+    for (const community::SkipSegment &s : m_segments)
+        list.append(QVariantMap{{"start", s.start}, {"end", s.end}, {"category", s.category}});
+    return list;
+}
+
 void SponsorBlockController::check(double position)
 {
     if (!m_enabled || m_segments.isEmpty())
@@ -94,7 +103,10 @@ void SponsorBlockController::check(double position)
         inside = true;
         if (s.uuid == m_lastSkipped)
             return; // already jumped over this one and the viewer came back: let them watch it
+        if (m_skipOnce && m_done.contains(s.uuid))
+            return;
         m_lastSkipped = s.uuid;
+        m_done.insert(s.uuid);
         emit segmentEntered(labelFor(s.category), s.end, action);
         return;
     }

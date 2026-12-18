@@ -34,7 +34,7 @@ Item {
     Rectangle {
         id: body
         anchors { fill: parent; margins: 8 }
-        radius: 14
+        radius: CardStyle.rounded ? 14 : 0
         color: card.focused ? "#ffffff" : "#121212"
         scale: card.focused ? 1.1 : 1.0
         Behavior on scale { NumberAnimation { duration: 120 } }
@@ -61,7 +61,10 @@ Item {
             Image {
                 visible: !card.isChannel
                 anchors.fill: parent
-                source: card.thumbnail
+                // "Откуда брать миниатюры": the start, middle or end frame instead of YouTube's choice.
+                source: CardStyle.thumbSource !== "default" && card.videoId.length === 11 && card.thumbnail.indexOf("ytimg.com") >= 0
+                        && card.thumbnail.indexOf("/vi") >= 0
+                        ? "https://i.ytimg.com/vi/" + card.videoId + "/hq" + CardStyle.thumbSource + ".jpg" : card.thumbnail
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
                 cache: true
@@ -73,7 +76,7 @@ Item {
             height: thumb.height
             visible: false
             layer.enabled: true
-            Rectangle { width: parent.width; height: parent.height + 14; radius: 14 }
+            Rectangle { width: parent.width; height: parent.height + 14; radius: CardStyle.rounded ? 14 : 0 }
         }
 
         Rectangle {
@@ -112,19 +115,19 @@ Item {
                 clip: true
 
                 Text {
-                    visible: !card.focused
+                    visible: !card.focused || !CardStyle.scrollTitle
                     width: parent.width
                     text: card.title
-                    color: "white"
+                    color: card.focused ? "#222222" : "white"
                     font.pixelSize: 17
                     wrapMode: Text.Wrap
-                    maximumLineCount: 2
+                    maximumLineCount: CardStyle.multiline ? 2 : 1
                     elide: Text.ElideRight
                 }
 
                 Text {
                     id: marquee
-                    visible: card.focused
+                    visible: card.focused && CardStyle.scrollTitle
                     y: 8
                     text: card.title
                     color: "#222222"
@@ -155,7 +158,7 @@ Item {
                 color: card.focused ? "#444444" : "#cccccc"
                 font.pixelSize: 14
                 wrapMode: Text.Wrap
-                maximumLineCount: 2
+                maximumLineCount: CardStyle.multiline ? 2 : 1
                 elide: Text.ElideRight
             }
         }

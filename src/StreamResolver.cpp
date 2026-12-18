@@ -407,7 +407,7 @@ void StreamResolver::postTvPlayer(const QString &token, int signatureTimestamp)
                 m_token = token;
                 if (m_live && tryHls(response))
                     return;
-                const innertube::StreamChoice choice = m_live ? innertube::StreamChoice{} : innertube::chooseStreams(response, m_maxHeight, m_wantVideoItag, m_wantAudioItag, m_wantAudioLanguage);
+                const innertube::StreamChoice choice = m_live ? innertube::StreamChoice{} : innertube::chooseStreams(response, m_maxHeight, m_wantVideoItag, m_wantAudioItag, m_wantAudioLanguage, m_videoPreset);
                 if (choice.ok) storeFormats(choice);
                 if (!choice.ok) {
                     m_lastError = m_live ? QStringLiteral("No HLS manifest from the TV client") : choice.error;
@@ -519,7 +519,7 @@ void StreamResolver::attempt(int clientIndex)
         const QJsonObject response = QJsonDocument::fromJson(reply->readAll()).object();
         if (tryHls(response))
             return;
-        const innertube::StreamChoice choice = innertube::chooseStreams(response, m_maxHeight, m_wantVideoItag, m_wantAudioItag, m_wantAudioLanguage);
+        const innertube::StreamChoice choice = innertube::chooseStreams(response, m_maxHeight, m_wantVideoItag, m_wantAudioItag, m_wantAudioLanguage, m_videoPreset);
         if (choice.ok) storeFormats(choice);
         if (!choice.ok) {
             m_lastError = choice.error;

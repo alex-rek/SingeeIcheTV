@@ -34,6 +34,7 @@ void FeedController::setKind(Kind k)
     if (m_kind == k)
         return;
     m_kind = k;
+    m_grid.setScope(k == Subscriptions ? QStringLiteral("subs") : QStringLiteral("other"));
     emit kindChanged();
 }
 

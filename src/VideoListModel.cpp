@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "VideoListModel.h"
 
+#include <QSettings>
+
 #include "DeArrow.h"
 
 int VideoListModel::rowCount(const QModelIndex &parent) const
@@ -76,20 +78,35 @@ void VideoListModel::setItems(const QList<VideoItem> &items)
 }
 
 // Replaces titles and thumbnails by DeArrow's when it is on (and asks for those it does not know yet).
-void VideoListModel::brand(QList<VideoItem> &branded)
+void VideoListModel::brand(QList<VideoItem> &branded) const
 {
+    if (m_scope != QLatin1String("other")) {
+        QSettings s(QSettings::IniFormat, QSettings::UserScope, QStringLiteral("Artic Fox Apps"), QStringLiteral("SingeeIcheTV"));
+        const bool watched = s.value(QStringLiteral("ui/hideWatched_") + m_scope, false).toBool();
+        const bool streams = s.value(QStringLiteral("ui/hideStreams_") + m_scope, false).toBool();
+        if (watched || streams) {
+            branded.removeIf([&](const VideoItem &item) {
+                if (item.videoId.isEmpty())
+                    return false; // playlists and channels stay
+                return (watched && item.progress >= 90) || (streams && item.duration.isEmpty());
+            });
+        }
+    }
     // Shorts are not supported yet: they are left out of every list (so they cannot be played or end up in the history).
     branded.removeIf([](const VideoItem &item) { return item.isShort; });
     DeArrow *dearrow = DeArrow::instance();
     if (dearrow->enabled()) {
+        QSettings ds(QSettings::IniFormat, QSettings::UserScope, QStringLiteral("Artic Fox Apps"), QStringLiteral("SingeeIcheTV"));
+        const bool titles = ds.value(QStringLiteral("ui/deArrowTitles"), true).toBool();
+        const bool thumbs = ds.value(QStringLiteral("ui/deArrowThumbs"), true).toBool();
         for (VideoItem &item : branded) {
             if (item.videoId.isEmpty())
                 continue;
             community::Branding b;
             if (dearrow->cached(item.videoId, &b)) {
-                if (!b.title.isEmpty())
+                if (titles && !b.title.isEmpty())
                     item.title = b.title;
-                if (!b.thumbnailUrl.isEmpty())
+                if (thumbs && !b.thumbnailUrl.isEmpty())
                     item.thumbnail = b.thumbnailUrl;
             } else {
                 dearrow->request(item.videoId);
@@ -98,8 +115,11 @@ void VideoListModel::brand(QList<VideoItem> &branded)
     }
 }
 
-void VideoListModel::applyBranding(const QString &videoId, const QString &title, const QString &thumbnailUrl)
+void VideoListModel::applyBranding(const QString &videoId, const QString &brandedTitle, const QString &brandedThumbnail)
 {
+    QSettings ds(QSettings::IniFormat, QSettings::UserScope, QStringLiteral("Artic Fox Apps"), QStringLiteral("SingeeIcheTV"));
+    const QString title = ds.value(QStringLiteral("ui/deArrowTitles"), true).toBool() ? brandedTitle : QString();
+    const QString thumbnailUrl = ds.value(QStringLiteral("ui/deArrowThumbs"), true).toBool() ? brandedThumbnail : QString();
     for (int row = 0; row < m_items.size(); ++row) {
         VideoItem &item = m_items[row];
         if (item.videoId != videoId)

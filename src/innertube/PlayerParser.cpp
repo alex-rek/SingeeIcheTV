@@ -114,8 +114,15 @@ int heightOf(const QJsonObject &format)
 } // namespace
 
 StreamChoice chooseStreams(const QJsonObject &response, int maxHeight, int wantVideoItag, int wantAudioItag,
-                           const QString &wantLanguage)
+                           const QString &wantLanguage, const QString &videoPreset)
 {
+    const QStringList presetParts = videoPreset.split(',');
+    const bool usePreset = wantVideoItag == 0 && presetParts.size() == 3 && presetParts.at(0).toInt() > 0;
+    if (usePreset)
+        maxHeight = presetParts.at(0).toInt();
+    const int presetFps = usePreset ? presetParts.at(1).toInt() : 0;
+    const QString presetCodec = usePreset ? presetParts.at(2) : QString();
+    const auto codecName = [](const QString &c) { return c == QLatin1String("avc1") ? QStringLiteral("avc") : c; };
     StreamChoice out;
 
     const QJsonObject playability = response.value("playabilityStatus").toObject();
@@ -165,8 +172,11 @@ StreamChoice chooseStreams(const QJsonObject &response, int maxHeight, int wantV
             if (bestVideo.isEmpty()) { bestVideo = f; continue; }
             const int bh = heightOf(bestVideo);
             const int rank = videoCodecRank(codecOf(f)), bestRank = videoCodecRank(codecOf(bestVideo));
-            const auto key = [](int height, int r, const QJsonObject &o) {
-                return std::tuple(height, r, o.value("fps").toInt(), o.value("bitrate").toInt());
+            const auto key = [&](int height, int r, const QJsonObject &o) {
+                const int fps = o.value("fps").toInt();
+                const bool codecMatch = usePreset && codecName(codecOf(o)) == presetCodec.section('.', 0, 0);
+                const bool fpsMatch = usePreset && (fps > 30) == (presetFps > 30);
+                return std::tuple(height, codecMatch, fpsMatch, r, fps, o.value("bitrate").toInt());
             };
             if (key(h, rank, f) > key(bh, bestRank, bestVideo))
                 bestVideo = f;

@@ -56,8 +56,10 @@ struct StreamChoice
 // videoItag / audioItag, when not 0, pick that exact stream instead of the automatic choice.
 // audioLanguage (a track id or a language code such as "ru") picks that dub; without it, or when the video has no
 // such dub, the original-language track is used.
+// videoPreset ("height,fps,codec", e.g. "1080,60,vp9"; SmartTube's "Профили видео") picks the best stream up to that
+// height, preferring the codec and then the frame rate class; it is ignored when videoItag is set.
 StreamChoice chooseStreams(const QJsonObject &playerResponse, int maxHeight = 1080, int videoItag = 0, int audioItag = 0,
-                           const QString &audioLanguage = QString());
+                           const QString &audioLanguage = QString(), const QString &videoPreset = QString());
 
 // Reads the player script's "signatureTimestamp:12345" value (0 when absent). The player endpoint rejects requests
 // without it ("The page needs to be reloaded").

@@ -25,6 +25,9 @@ public:
     // Free-form values of the settings pages (section on start, seek step, ...), stored under "ui/".
     Q_INVOKABLE QVariant value(const QString &key, const QVariant &defaultValue) const;
     Q_INVOKABLE void setValue(const QString &key, const QVariant &value);
+    // Settings → Бэкап и восстановление: the preferences (never the sign-in) go to a JSON file next to the settings file.
+    Q_INVOKABLE QString backupNow() const;
+    Q_INVOKABLE QString restoreLatest();
     int revision() const { return m_revision; }
 
     int maxHeight() const { return m_maxHeight; }
@@ -52,6 +55,7 @@ signals:
     void deArrowChanged();
 
 private:
+    static void applyLocale();
     int m_revision = 0;
     int m_maxHeight = 1080;
     bool m_hardwareDecoding = true;

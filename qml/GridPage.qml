@@ -129,7 +129,7 @@ FocusScope {
         id: grid
         anchors { fill: parent; topMargin: 8 + chHeader.height }
         clip: true
-        cellWidth: Math.floor(width / Math.max(1, Math.floor(width / 290)))
+        cellWidth: Math.floor(width / Math.max(1, Math.floor(width / (290 * CardStyle.gridScale))))
         cellHeight: (cellWidth - 16) * 9 / 16 + 120
         model: feed.grid
         keyNavigationEnabled: true

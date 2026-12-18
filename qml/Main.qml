@@ -22,7 +22,9 @@ Window {
                                   null, null, // 6, 7: unused (Watch later and Liked are playlists now)
                                   settingsPage, channelPage,
                                   livePage, kidsPage, sportsPage, musicPage, channelsPage, myVideosPage]
-    readonly property var sections: [
+    // "Настроить разделы": the ones ticked off in Settings → Общие are left out of the side panel (Settings itself always stays).
+    readonly property var sections: allSections.filter(sec => sec.tab === 8 || root.checkValue("sec_" + sec.tab))
+    readonly property var allSections: [
         { name: "Главная",         icon: "icon_home", tab: 1 },
         { name: "В эфире",         glyph: "live", tab: 10 },
         { name: "Детям",           glyph: "kids", tab: 11 },
@@ -45,7 +47,7 @@ Window {
     property string clockDate: ""
     function updateClock() {
         var d = new Date()
-        clockTime = Qt.formatTime(d, "h:mm")
+        clockTime = Qt.formatTime(d, root.checkValue("time24") ? "h:mm" : "h:mm AP")
         clockDate = d.toLocaleDateString(Qt.locale("ru_RU"), "ddd d MMM")
     }
     Timer { interval: 10000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.updateClock() }
@@ -77,6 +79,7 @@ Window {
     function playVideo(videoId, model) {
         if (!videoId) return
         root.qualityOverride = 0
+        resolver.setVideoPreset(String(root.settingValue("videoPreset")))
         root.videoItagOverride = 0
         root.audioItagOverride = 0
         root.likeState = 0
@@ -92,7 +95,8 @@ Window {
         }
         root.playing = true
         root.currentId = videoId
-        player.setSpeed(Number(root.settingValue("defaultSpeed")))
+        player.setSpeed(root.initialSpeed(videoId))
+        playerKeys.seekTarget = -1
         resolver.resolve(videoId, root.maxHeightNow(), 0, 0, root.audioLangPref)
         playerKeys.zone = 1
         playerKeys.btn1 = 0
@@ -103,6 +107,35 @@ Window {
     }
 
     // The video played to its end: do what the Playback mode setting says (the repeat button overrides it).
+    // Speed of a video that is about to start, and keeping the speed the viewer picks (Запоминать скорость).
+    function initialSpeed(videoId) {
+        const mode = String(settingValue("speedMode"))
+        if (mode === "all") return Number(appSettings.value("lastSpeed", settingValue("defaultSpeed")))
+        if (mode === "each") {
+            const map = JSON.parse(String(appSettings.value("speedMap", "{}")))
+            if (map[videoId] !== undefined) return Number(map[videoId])
+        }
+        return Number(settingValue("defaultSpeed"))
+    }
+    function speedPicked(v) {
+        player.setSpeed(v)
+        const mode = String(settingValue("speedMode"))
+        if (mode === "all") appSettings.setValue("lastSpeed", v)
+        else if (mode === "each" && root.currentId.length > 0) {
+            const map = JSON.parse(String(appSettings.value("speedMap", "{}")))
+            delete map[root.currentId]
+            map[root.currentId] = v
+            const keys = Object.keys(map)
+            for (let i = 0; i < keys.length - 300; ++i) delete map[keys[i]]
+            appSettings.setValue("speedMap", JSON.stringify(map))
+        }
+    }
+    property real speedBeforeToggle: 0
+    function toggleSpeed() {
+        if (Math.abs(player.speed - 1) > 0.01) { speedBeforeToggle = player.speed; speedPicked(1) }
+        else speedPicked(speedBeforeToggle > 0 ? speedBeforeToggle : (Number(settingValue("defaultSpeed")) !== 1 ? Number(settingValue("defaultSpeed")) : 1.5))
+        showToast("Скорость: " + player.speed + "x")
+    }
     function replayCurrent() {
         root.resumeAt = 0
         resolver.resolve(root.currentId, root.maxHeightNow(), root.videoItagOverride, root.audioItagOverride, root.audioLangPref)
@@ -189,11 +222,9 @@ Window {
             { id: "sleepopt", label: "Таймер сна", value: root.sleepMinutes > 0 ? root.sleepMinutes + " мин" : "Выключен" } ] }
     }
     // Video zoom / buffer of the player panel (kept for this run only).
-    readonly property var zoomModes: [["default", "По умолчанию"], ["fill", "По высоте и ширине (обрезать)"], ["stretch", "Растянуть"],
-                                      ["110", "110%"], ["125", "125%"], ["150", "150%"], ["200", "200%"]]
-    readonly property var bufferModes: [["50", "Низкий"], ["100", "Средний"], ["200", "Высокий"], ["400", "Самый высокий"]]
-    property string zoomMode: "default"
-    property string bufferMode: "50"
+    readonly property var bufferModes: settingDefs.buffer.opts
+    readonly property string zoomMode: String(settingValue("zoom"))
+    readonly property string bufferMode: String(settingValue("buffer"))
     function labelOf(list, id) { for (const o of list) if (o[0] === id) return o[1]; return id }
     function zoomLabel() { return labelOf(zoomModes, zoomMode) }
     function bufferLabel() { return labelOf(bufferModes, bufferMode) }
@@ -208,12 +239,13 @@ Window {
         return { title: "Видеобуфер", items: items }
     }
     function applyZoom() {
+        const zoomMode = String(settingValue("zoom"))
         player.setOption("keepaspect", zoomMode === "stretch" ? "no" : "yes")
         player.setOption("panscan", zoomMode === "fill" ? "1.0" : "0")
         const pct = Number(zoomMode)
         player.setOption("video-zoom", pct > 0 ? String(Math.log(pct / 100) / Math.LN2) : "0")
     }
-    function applyBuffer() { player.setOption("demuxer-max-bytes", bufferMode + "MiB") }
+    function applyBuffer() { player.setOption("demuxer-max-bytes", String(settingValue("buffer")) + "MiB") }
     // Exact streams picked in the panel (itags from resolver.videoFormats / audioFormats); 0 = automatic.
     property int videoItagOverride: 0
     property int audioItagOverride: 0
@@ -250,7 +282,7 @@ Window {
     }
     function speedPage() {
         const items = []
-        for (const s of [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0])
+        for (const s of [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0])
             items.push({ id: "s:" + s, label: s + "x", check: Math.abs(s - player.speed) < 0.01 })
         return { title: "Скорость", items: items }
     }
@@ -303,6 +335,35 @@ Window {
     // ---- Settings (cards on the Settings tab open these pages in the same right-hand panel) ----
     readonly property var sbActionOpts: [["none", "Ничего не делать"], ["skip", "Только пропуск"], ["notify", "Пропуск с уведомлением"], ["confirm", "Диалог подтверждения"]]
     readonly property var sbCategories: ["sponsor", "intro", "outro", "interaction", "selfpromo", "music_offtopic", "preview", "filler"]
+    function rangeOpts(from, to, step, fmt) {
+        const out = []
+        for (let v = from; v <= to + 1e-9; v += step) {
+            const x = Math.round(v * 1000) / 1000
+            out.push([x, fmt(x)])
+        }
+        return out
+    }
+    function hoursLabel(minutes) {
+        if (minutes === 0) return "Выключен"
+        const h = minutes / 60
+        if (h !== Math.floor(h)) return String(h) + " часа"
+        const t = h % 10, hh = h % 100
+        return h + (t === 1 && hh !== 11 ? " час" : (t >= 2 && t <= 4 && (hh < 12 || hh > 14) ? " часа" : " часов"))
+    }
+    // SmartTube's "Профили видео": height, frame rate and codec; the best stream up to that height is taken (see chooseStreams).
+    readonly property var videoPresets: {
+        const list = [["", "Без профиля"]]
+        const heights = [2160, 1440, 1080, 720, 480, 360, 240, 144]
+        for (const h of heights)
+            for (const fps of (h >= 360 ? [60, 30] : [30]))
+                for (const codec of (h >= 1440 ? ["vp9", "av01"] : ["avc", "vp9", "av01"]))
+                    list.push([h + "," + fps + "," + codec, (h + "p").padEnd(8) + (fps + "fps").padEnd(8) + codec])
+        return list
+    }
+    readonly property var zoomModes: [["default", "По умолчанию"], ["fill", "По ширине или высоте (обрезать)"], ["stretch", "Растянуть"]]
+        .concat(rangeOpts(50, 95, 5, v => v + "%").map(o => ["" + o[0], o[1]]))
+        .concat(rangeOpts(96, 100, 1, v => v + "%").map(o => ["" + o[0], o[1]]))
+        .concat(rangeOpts(105, 300, 5, v => v + "%").map(o => ["" + o[0], o[1]]))
     readonly property var settingDefs: ({
         startSection: { label: "Загружаться в раздел", def: 1,
             opts: [[1, "Главная"], [2, "Подписки"], [4, "История"], [5, "Плейлисты"], [6, "Смотреть позже"], [7, "Понравившиеся"]] },
@@ -312,39 +373,68 @@ Window {
                    ["pause", "Ставить воспроизведение на паузу после каждого видео"], ["close", "Завершать воспроизведение после одного видео"]] },
         exitMode: { label: "Выход из приложения", def: "double",
             opts: [["none", "Не выходить"], ["double", "Двойное назад"], ["single", "Одинарное назад"]] },
-        sb_sponsor: { label: "Спонсорский блок", def: "notify", opts: root.sbActionOpts },
-        sb_intro: { label: "Вступление", def: "notify", opts: root.sbActionOpts },
-        sb_outro: { label: "Заключительный экран/титры", def: "notify", opts: root.sbActionOpts },
-        sb_interaction: { label: "Напоминание о подписке", def: "notify", opts: root.sbActionOpts },
-        sb_selfpromo: { label: "Самореклама", def: "notify", opts: root.sbActionOpts },
-        sb_music_offtopic: { label: "Немузыкальная секция клипа", def: "none", opts: root.sbActionOpts },
-        sb_preview: { label: "Содержание предыдущего эпизода", def: "none", opts: root.sbActionOpts },
-        sb_filler: { label: "Отход от темы (оффтопик)", def: "none", opts: root.sbActionOpts },
+        sb_sponsor: { label: "<font color='#00d400'>●</font> Спонсорский блок", def: "notify", opts: root.sbActionOpts },
+        sb_intro: { label: "<font color='#00ffff'>●</font> Вступление", def: "notify", opts: root.sbActionOpts },
+        sb_outro: { label: "<font color='#0202ed'>●</font> Заключительный экран/титры", def: "notify", opts: root.sbActionOpts },
+        sb_interaction: { label: "<font color='#cc00ff'>●</font> Напоминание о подписке", def: "notify", opts: root.sbActionOpts },
+        sb_selfpromo: { label: "<font color='#ffff00'>●</font> Самореклама", def: "notify", opts: root.sbActionOpts },
+        sb_music_offtopic: { label: "<font color='#ff9900'>●</font> Немузыкальная секция клипа", def: "none", opts: root.sbActionOpts },
+        sb_preview: { label: "<font color='#008fd6'>●</font> Содержание предыдущего эпизода", def: "none", opts: root.sbActionOpts },
+        sb_filler: { label: "<font color='#7300ff'>●</font> Отход от темы (оффтопик)", def: "none", opts: root.sbActionOpts },
         defaultSpeed: { label: "Скорость по умолчанию", def: 1,
-            opts: [[0.5, "0.5x"], [0.75, "0.75x"], [1, "1x"], [1.25, "1.25x"], [1.5, "1.5x"], [2, "2x"]] },
+            opts: root.rangeOpts(0.25, 4, 0.25, v => v + "x") },
+        thumbSource: { label: "Откуда брать миниатюры карточек", def: "default",
+            opts: [["default", "По умолчанию"], ["1", "Начало видео"], ["2", "Середина видео"], ["3", "Конец видео"]] },
+        gridScale: { label: "Масштаб сетки роликов", def: 1,
+            opts: root.rangeOpts(0.7, 1.3, 0.1, v => Math.round(v * 100) + "%") },
+        videoPreset: { label: "Профили видео", def: "", opts: root.videoPresets },
+        speedMode: { label: "Запоминать скорость", def: "none",
+            opts: [["none", "Не запоминать"], ["all", "Одинаковая скорость на всех видео"], ["each", "На каждом видео своя скорость"]] },
+        okMode: { label: "Поведение кнопки OK", def: "ui",
+            opts: [["ui", "Только интерфейс"], ["uiPause", "Интерфейс и пауза"], ["pause", "Только пауза"], ["speed", "Включение/выключение скорости"]] },
+        seekType: { label: "Поведение перемотки", def: "regular",
+            opts: [["regular", "Обычное"], ["pause", "С подтверждением (пауза во время перемотки)"], ["play", "С подтверждением (играть во время перемотки)"]] },
+        zoom: { label: "Видео зум", def: "default", opts: root.zoomModes },
+        buffer: { label: "Видеобуфер", def: "50",
+            opts: [["50", "Низкий"], ["100", "Средний"], ["200", "Высокий"], ["400", "Самый высокий"]] },
+        audioDelay: { label: "Смещение аудио", def: 0,
+            opts: root.rangeOpts(-2, 2, 0.1, v => v === 0 ? "Выключено" : (v > 0 ? "+" : "") + String(v).replace(".", ",") + " сек") },
+        volume: { label: "Громкость", def: 100, opts: root.rangeOpts(0, 300, 5, v => v + "%") },
+        pixelRatio: { label: "Соотношение сторон пикселя", def: "1",
+            opts: [["1", "1:1 (16:9 display)"], ["1.11111", "1.11111:1 (16:10 display)"], ["1.3333", "1.3333:1 (4:3 display)"],
+                   ["0.75", "0.75:1 (64:27 display)"], ["0.7442", "0.7442:1 (43:18 display)"], ["0.7407", "0.7407:1 (12:5 display)"]] },
         hideUi: { label: "Скрывать интерфейс", def: 5,
-            opts: [[3, "Через 3 с"], [5, "Через 5 с"], [10, "Через 10 с"], [20, "Через 20 с"], [0, "Не скрывать"]] },
+            opts: root.rangeOpts(1, 15, 1, v => v + " сек.").concat([[0, "Никогда"]]) },
         seekStep: { label: "Интервал перемотки", def: 10,
-            opts: [[5, "5 с"], [10, "10 с"], [15, "15 с"], [30, "30 с"], [60, "1 мин"]] },
+            opts: [1, 2, 3, 5, 7, 10, 15, 20, 30, 60].map(v => [v, v + " сек"]) },
         sleep: { label: "Таймер сна", def: 0,
-            opts: [[0, "Выключен"], [15, "15 минут"], [30, "30 минут"], [60, "1 час"], [90, "1,5 часа"], [120, "2 часа"]] },
+            opts: root.rangeOpts(0, 600, 30, v => root.hoursLabel(v)) },
         maxHeight: { label: "Максимальное качество", def: 1080,
             opts: [[360, "360p"], [480, "480p"], [720, "720p"], [1080, "1080p"], [1440, "1440p"], [2160, "2160p"]] },
-        subColor: { label: "Цвет текста", def: "#ffffff",
-            opts: [["#ffffff", "Белый"], ["#ffff00", "Жёлтый"], ["#00ff00", "Зелёный"], ["#00ffff", "Голубой"], ["#ff69b4", "Розовый"], ["#ff4040", "Красный"], ["#aaaaaa", "Серый"]] },
-        subBack: { label: "Подложка", def: "none",
-            opts: [["none", "Нет"], ["#80000000", "Чёрная полупрозрачная"], ["#e6000000", "Чёрная"], ["#80ffffff", "Белая полупрозрачная"], ["#99000080", "Синяя полупрозрачная"]] },
-        subScale: { label: "Масштаб субтитров", def: 100,
-            opts: [[50, "50%"], [75, "75%"], [100, "100%"], [125, "125%"], [150, "150%"], [200, "200%"]] },
-        subPos: { label: "Нижний сдвиг субтитров", def: 100,
-            opts: [[100, "Нет"], [95, "Небольшой"], [90, "Средний"], [85, "Большой"]] },
+        subStyle: { label: "Стиль субтитров", def: "default",
+            opts: [["default", "Обычные"], ["white_transparent", "Белые на прозрачном фоне"], ["white_semi", "Белые на полупрозрачном фоне"],
+                   ["white_black", "Белые на чёрном фоне"], ["yellow_transparent", "Жёлтые на прозрачном фоне"],
+                   ["yellow_semi", "Жёлтые на полупрозрачном фоне"], ["yellow_black", "Жёлтые на чёрном фоне"]] },
+        subScaleX: { label: "Масштаб субтитров", def: 1,
+            opts: root.rangeOpts(0.1, 2, 0.1, v => v.toFixed(1) + "x") },
+        subShift: { label: "Нижний сдвиг субтитров", def: 0,
+            opts: root.rangeOpts(0, 100, 2.5, v => String(v).replace(".", ",") + "%") },
+        language: { label: "Язык", def: "ru",
+            opts: [["ru", "Русский"], ["en", "English"], ["uk", "Українська"], ["be", "Беларуская"], ["kk", "Қазақша"], ["de", "Deutsch"],
+                   ["fr", "Français"], ["es", "Español"], ["it", "Italiano"], ["pt", "Português"], ["pl", "Polski"], ["tr", "Türkçe"],
+                   ["ar", "العربية"], ["hi", "हिन्दी"], ["id", "Indonesia"], ["ja", "日本語"], ["ko", "한국어"], ["zh", "中文"]] },
+        country: { label: "Страна", def: "US",
+            opts: [["US", "США"], ["RU", "Россия"], ["UA", "Украина"], ["BY", "Беларусь"], ["KZ", "Казахстан"], ["GB", "Великобритания"],
+                   ["DE", "Германия"], ["FR", "Франция"], ["ES", "Испания"], ["IT", "Италия"], ["PL", "Польша"], ["TR", "Турция"],
+                   ["BR", "Бразилия"], ["IN", "Индия"], ["ID", "Индонезия"], ["JP", "Япония"], ["KR", "Южная Корея"], ["CA", "Канада"],
+                   ["AU", "Австралия"], ["IL", "Израиль"], ["GE", "Грузия"], ["AM", "Армения"], ["AZ", "Азербайджан"], ["UZ", "Узбекистан"]] },
         audioLang: { label: "Язык видео", def: "",
             opts: [["", "По умолчанию"], ["ru", "Русский"], ["en", "Английский"], ["uk", "Украинский"], ["be", "Белорусский"],
                    ["kk", "Казахский"], ["de", "Немецкий"], ["fr", "Французский"], ["es", "Испанский"], ["it", "Итальянский"], ["pt", "Португальский"],
                    ["pl", "Польский"], ["tr", "Турецкий"], ["ar", "Арабский"], ["hi", "Хинди"], ["bn", "Бенгальский"], ["id", "Индонезийский"],
                    ["ja", "Японский"], ["ko", "Корейский"], ["zh", "Китайский"]] },
-        sbMin: { label: "Короткие сегменты", def: 0,
-            opts: [[0, "Не игнорировать"], [1, "Короче 1 с"], [3, "Короче 3 с"], [5, "Короче 5 с"], [10, "Короче 10 с"]] }
+        sbMin: { label: "Игнорировать короткие сегменты", def: 0,
+            opts: root.rangeOpts(0, 20, 0.5, v => v === 0 ? "Отключено" : String(v).replace(".", ",") + " сек") }
     })
     readonly property var settingToggles: ({
         startFullscreen: { label: "Запускать на весь экран", note: "Действует после перезапуска." },
@@ -353,13 +443,96 @@ Window {
         deArrow: { label: "Честные названия и превью (DeArrow)", note: "" }
     })
     readonly property var settingGroups: ({
-        "Общие": ["o:startSection", "o:exitMode", "t:startFullscreen", "t:hardwareDecoding"],
-        "Плеер": ["o:afterEnd", "o:maxHeight", "o:defaultSpeed", "o:hideUi", "o:seekStep", "o:audioLang", "o:sleep"],
-        "Субтитры": ["o:subColor", "o:subBack", "o:subScale", "o:subPos"],
-        "SponsorBlock": ["t:sponsorBlock", "g:Выбрать действие", "o:sbMin"],
+        "Общие": ["o:startSection", "k:Настроить разделы", "k:Скрывать содержимое", "o:exitMode", "t:startFullscreen", "t:hardwareDecoding"],
+        "Главный экран": ["k:Кнопки в верхней части главного окна", "k:Стиль карточек", "o:thumbSource", "o:gridScale", "k:Часы и формат времени"],
+        "Плеер": ["o:afterEnd", "o:videoPreset", "k:Настроить кнопки плеера", "o:maxHeight", "o:buffer", "o:zoom", "o:defaultSpeed", "o:speedMode", "o:audioDelay", "o:volume", "o:okMode",
+                  "o:hideUi", "o:seekType", "o:seekStep", "o:pixelRatio", "o:audioLang", "o:sleep", "k:Разное"],
+        "Субтитры": ["o:subStyle", "o:subScaleX", "o:subShift"],
+        "Язык/Страна": ["o:language", "o:country"],
+        "Поиск": ["k:Параметры поиска"],
+        "Бэкап и восстановление": ["a:backup", "a:restore"],
+        "SponsorBlock": ["t:sponsorBlock", "g:Выбрать действие", "k:Цветовые метки на шкале прогресса", "o:sbMin", "k:Прочее (SponsorBlock)", "a:sbStatus", "a:sbAbout"],
         "Выбрать действие": ["o:sb_sponsor", "o:sb_intro", "o:sb_outro", "o:sb_interaction", "o:sb_selfpromo", "o:sb_music_offtopic", "o:sb_preview", "o:sb_filler"],
-        "DeArrow": ["t:deArrow"]
+        "DeArrow": ["t:deArrow", "k:Что заменять", "o:thumbSource", "a:daStatus", "a:daAbout"],
+        "О приложении": ["a:aboutInfo", "a:aboutSource", "a:aboutSmartTube", "a:aboutLicense"]
     })
+    // A category of tick boxes, like SmartTube's appendCheckedCategory: one row in the group opens a page of boxes, each with
+    // an optional explanation under it. Values live in the settings file under the key given here.
+    readonly property var settingChecks: ({
+        mark_sponsor: { label: "<font color='#00d400'>●</font> Спонсорский блок", def: true },
+        mark_intro: { label: "<font color='#00ffff'>●</font> Вступление", def: true },
+        mark_outro: { label: "<font color='#0202ed'>●</font> Заключительный экран/титры", def: true },
+        mark_interaction: { label: "<font color='#cc00ff'>●</font> Напоминание о подписке", def: true },
+        mark_selfpromo: { label: "<font color='#ffff00'>●</font> Самореклама", def: true },
+        mark_music_offtopic: { label: "<font color='#ff9900'>●</font> Немузыкальная секция клипа", def: true },
+        mark_preview: { label: "<font color='#008fd6'>●</font> Содержание предыдущего эпизода", def: true },
+        mark_filler: { label: "<font color='#7300ff'>●</font> Отход от темы (оффтопик)", def: true },
+        sbOnce: { label: "Не пропускать сегменты повторно", def: false },
+        deArrowTitles: { label: "Названия от сообщества", def: true },
+        deArrowThumbs: { label: "Миниатюры от сообщества", def: true },
+        search_focus: { label: "Автофокусировка на результатах поиска", def: true, desc: "После Enter выбор сразу переходит на найденные видео" },
+        sec_1: { label: "Главная", def: true }, sec_10: { label: "В эфире", def: true }, sec_11: { label: "Детям", def: true },
+        sec_12: { label: "Спорт", def: true }, sec_13: { label: "Музыка", def: true }, sec_14: { label: "Каналы", def: true },
+        sec_2: { label: "Подписки", def: true }, sec_4: { label: "История", def: true }, sec_5: { label: "Плейлисты", def: true },
+        sec_15: { label: "Ваши видео", def: true },
+        hideWatched_home: { label: "Скрывать просмотренные видео из Домашнего раздела", def: false, desc: "Применяется к спискам, загруженным после изменения" },
+        hideWatched_subs: { label: "Скрывать просмотренные видео из Подписок", def: false, desc: "Применяется к спискам, загруженным после изменения" },
+        hideStreams_subs: { label: "Скрывать прямые трансляции и анонсы из Подписок", def: false, desc: "Применяется к спискам, загруженным после изменения" },
+        top_search: { label: "Поиск", def: true },
+        top_account: { label: "Аккаунты", def: true },
+        card_multiline: { label: "Несколько строк в заголовках", def: true },
+        card_scroll: { label: "Прокручивать обрезанный заголовок", def: true },
+        card_rounded: { label: "Скруглённые углы карточек", def: true },
+        homeClock: { label: "Главная страница: часы в правом верхнем углу", def: true },
+        time24: { label: "24 часа", def: true },
+        btn_mute: { label: "Без звука", def: true },
+        btn_chat: { label: "Чат/Комментарии", def: true },
+        btn_info: { label: "Описание видео", def: true },
+        btn_queue: { label: "Очередь воспроизведения", def: true },
+        btn_channel: { label: "Открыть канал", def: true },
+        btn_search: { label: "Поиск", def: true },
+        btn_speed: { label: "Скорость видео", def: true },
+        btn_subs: { label: "Субтитры", def: true },
+        btn_like: { label: "Нравится", def: true },
+        btn_dislike: { label: "Не нравится", def: true },
+        btn_pladd: { label: "Добавить в плейлист", def: true },
+        btn_pause: { label: "Воспроизведение/Пауза", def: true },
+        btn_loop: { label: "Режим воспроизведения", def: true },
+        btn_next: { label: "Следующее видео", def: true },
+        btn_previous: { label: "Предыдущее видео", def: true },
+        btn_hq: { label: "Расширенные настройки воспроизведения", def: true },
+        showRemaining: { label: "Отображать оставшееся время в панели управления", def: true },
+        showEnding: { label: "Отображать время окончания в панели управления", def: false },
+        showClock: { label: "Отображать часы в панели управления", def: true },
+        showTooltips: { label: "Показать подсказки для кнопок", def: true }
+    })
+    readonly property var settingChecklists: ({
+        "Настроить кнопки плеера": ["btn_mute", "btn_chat", "btn_info", "btn_queue", "btn_channel", "btn_search", "btn_speed", "btn_subs",
+                                    "btn_like", "btn_dislike", "btn_pladd", "btn_pause", "btn_loop", "btn_next", "btn_previous", "btn_hq"],
+        "Настроить разделы": ["sec_1", "sec_10", "sec_11", "sec_12", "sec_13", "sec_14", "sec_2", "sec_4", "sec_5", "sec_15"],
+        "Скрывать содержимое": ["hideWatched_home", "hideWatched_subs", "hideStreams_subs"],
+        "Кнопки в верхней части главного окна": ["top_search", "top_account"],
+        "Стиль карточек": ["card_multiline", "card_scroll", "card_rounded"],
+        "Часы и формат времени": ["homeClock", "time24"],
+        "Параметры поиска": ["search_focus"],
+        "Цветовые метки на шкале прогресса": ["mark_sponsor", "mark_intro", "mark_outro", "mark_interaction", "mark_selfpromo", "mark_music_offtopic", "mark_preview", "mark_filler"],
+        "Прочее (SponsorBlock)": ["sbOnce"],
+        "Что заменять": ["deArrowTitles", "deArrowThumbs"],
+        "Разное": ["showRemaining", "showEnding", "showClock", "showTooltips"]
+    })
+    function checkValue(key) {
+        appSettings.revision // re-evaluates when a value changes
+        const v = appSettings.value(key, settingChecks[key].def)
+        return v === true || v === "true"
+    }
+    function checklistPage(name, cursor) {
+        const items = []
+        for (const key of settingChecklists[name]) {
+            const c = settingChecks[key]
+            items.push({ id: "cfg:x:" + key, label: c.label, desc: c.desc || "", check: root.checkValue(key), box: true })
+        }
+        return { title: name, key: "chk:" + name, items: items, cursor: cursor }
+    }
     property int sleepMinutes: 0
     property real skipPromptTo: 0 // end of a SponsorBlock segment waiting for the viewer's OK
     function settingValue(key) {
@@ -374,17 +547,28 @@ Window {
         return String(v)
     }
     function settingsGroupPage(name, cursor) {
-        if (name === "О программе")
-            return { title: name, key: name, text: "SingeeIcheTV " + appSettings.version + "\n\nArtic Fox Apps\nGPL-3.0-or-later\n\nОсновано на идеях SmartTube. SponsorBlock и DeArrow работают через сервис sponsor.ajay.app." }
         const items = []
         for (const entry of settingGroups[name] || []) {
             const kind = entry.charAt(0), key = entry.substring(2)
-            if (kind === "g") items.push({ id: "cfg:g:" + key, label: key, value: "" })
+            if (kind === "a") items.push({ id: "cfg:a:" + key, label: settingActions[key].label, desc: settingActions[key].desc, value: "" })
+            else if (kind === "g" || kind === "k") items.push({ id: "cfg:" + kind + ":" + key, label: key, value: "" })
             else if (kind === "o") items.push({ id: "cfg:o:" + key, label: settingDefs[key].label, value: settingLabel(key) })
             else items.push({ id: "cfg:t:" + key, label: settingToggles[key].label, value: appSettings[key] ? "Вкл." : "Выкл." })
         }
         return { title: name, key: name, items: items, cursor: cursor }
     }
+    readonly property var settingActions: ({
+        sbStatus: { label: "Проверить состояние сервера SponsorBlock", url: "https://status.sponsor.ajay.app" },
+        sbAbout: { label: "О SponsorBlock", url: "https://sponsor.ajay.app" },
+        daStatus: { label: "Проверить состояние сервера DeArrow", url: "https://status.dearrow.ajay.app" },
+        daAbout: { label: "О DeArrow", url: "https://dearrow.ajay.app" },
+        aboutInfo: { label: "Версия " + appSettings.version, text: "SingeeIcheTV " + appSettings.version + "\n\nArtic Fox Apps\nGPL-3.0-or-later\n\nОсновано на идеях SmartTube. SponsorBlock и DeArrow работают через сервисы sponsor.ajay.app и dearrow.ajay.app." },
+        aboutSource: { label: "Исходный код", url: "https://github.com/alex-rek/SingeeIcheTV" },
+        aboutSmartTube: { label: "SmartTube — проект, на идеях которого основано приложение", url: "https://github.com/yuliskov/SmartTube" },
+        aboutLicense: { label: "Лицензия GPL-3.0-or-later", url: "https://www.gnu.org/licenses/gpl-3.0.html" },
+        backup: { label: "Резервное копирование данных приложения", desc: "Настройки сохраняются в файл JSON рядом с файлом настроек. Вход в аккаунт в копию не попадает." },
+        restore: { label: "Восстановить данные приложения", desc: "Берётся самая новая резервная копия из той же папки." }
+    })
     function settingsOptionPage(key) {
         const d = settingDefs[key], v = settingValue(key), items = []
         for (const o of d.opts) items.push({ id: "cfg:c:" + key + ":" + o[0], label: o[1], check: String(o[0]) === String(v) })
@@ -400,6 +584,21 @@ Window {
     function settingsChosen(id) {
         const parts = id.split(":")   // cfg : kind : key [: value]
         if (parts[1] === "g") pushPage(settingsGroupPage(parts.slice(2).join(":"), 0))
+        else if (parts[1] === "k") pushPage(checklistPage(parts.slice(2).join(":"), 0))
+        else if (parts[1] === "a") {
+            const act = settingActions[parts[2]]
+            if (act.url) { Qt.openUrlExternally(act.url); return }
+            const text = act.text ? act.text : (parts[2] === "backup" ? appSettings.backupNow() : appSettings.restoreLatest())
+            applyPlayerSettings()
+            pushPage({ title: act.label, key: "act", text: text })
+        }
+        else if (parts[1] === "x") {
+            appSettings.setValue(parts[2], !root.checkValue(parts[2]))
+            const top = root.panelStack[root.panelStack.length - 1]
+            const page = checklistPage(top.key.substring(4), sidePanel.cursorIndex)
+            root.panelStack = root.panelStack.slice(0, -1).concat([page])
+            sidePanel.page = page
+        }
         else if (parts[1] === "o") pushPage(settingsOptionPage(parts[2]))
         else if (parts[1] === "t") {
             appSettings[parts[2]] = !appSettings[parts[2]]
@@ -420,16 +619,26 @@ Window {
     }
     // Settings that act on the running player.
     function applyPlayerSettings() {
-        player.setOption("sub-color", String(settingValue("subColor")))
-        const back = String(settingValue("subBack"))
+        const st = String(settingValue("subStyle")).split("_")
+        const color = st[0] === "yellow" ? "#ffff00" : (st[0] === "white" ? "#e0e0e0" : "#ffffff")
+        const back = st[1] === "black" ? "#ff000000" : (st[1] === "semi" ? "#80000000" : "none")
+        player.setOption("sub-color", color)
         player.setOption("sub-border-style", back === "none" ? "outline-and-shadow" : "background-box")
         if (back !== "none") player.setOption("sub-back-color", back)
-        player.setOption("sub-scale", String(Number(settingValue("subScale")) / 100))
-        player.setOption("sub-pos", String(settingValue("subPos")))
+        player.setOption("sub-scale", String(Number(settingValue("subScaleX"))))
+        player.setOption("sub-pos", String(100 - Number(settingValue("subShift"))))
         sponsor.minLength = Number(settingValue("sbMin"))
+        sponsor.skipOnce = root.checkValue("sbOnce")
         const acts = {}
         for (const c of sbCategories) acts[c] = String(settingValue("sb_" + c))
         sponsor.actions = acts
+        resolver.setVideoPreset(root.qualityOverride > 0 ? "" : String(settingValue("videoPreset")))
+        applyZoom()
+        applyBuffer()
+        player.setOption("volume-max", "300")
+        player.setOption("volume", String(settingValue("volume")))
+        player.setOption("audio-delay", String(settingValue("audioDelay")))
+        player.setOption("video-scale-x", String(settingValue("pixelRatio")))
         hideTimer.interval = Number(settingValue("hideUi")) > 0 ? Number(settingValue("hideUi")) * 1000 : 3600000
     }
 
@@ -459,16 +668,17 @@ Window {
         else if (id === "zoom") pushPage(zoomPage())
         else if (id === "buffer") pushPage(bufferPage())
         else if (id === "sleepopt") pushPage(settingsOptionPage("sleep"))
-        else if (id.startsWith("z:")) { zoomMode = id.substring(2); applyZoom(); panelBack() }
-        else if (id.startsWith("b:")) { bufferMode = id.substring(2); applyBuffer(); panelBack() }
+        else if (id.startsWith("z:")) { setSetting("zoom", id.substring(2)); panelBack() }
+        else if (id.startsWith("b:")) { setSetting("buffer", id.substring(2)); panelBack() }
         else if (id.startsWith("q:")) {
             root.qualityOverride = parseInt(id.substring(2))
+            resolver.setVideoPreset("")
             root.videoItagOverride = 0
             root.resumeAt = player.position
             resolver.resolve(root.currentId, root.qualityOverride, 0, root.audioItagOverride, root.audioLangPref)
             root.closePanel()
         } else if (id.startsWith("s:")) {
-            player.setSpeed(parseFloat(id.substring(2)))
+            root.speedPicked(parseFloat(id.substring(2)))
             root.closePanel()
         } else if (id === "sub:off") {
             player.disableSubtitles()
@@ -561,6 +771,11 @@ Window {
 
     // Direct stream URLs from InnerTube; yt-dlp (through mpv's ytdl hook) is only the fallback.
     SettingsController { id: appSettings }
+    Binding { target: CardStyle; property: "multiline"; value: root.checkValue("card_multiline") }
+    Binding { target: CardStyle; property: "scrollTitle"; value: root.checkValue("card_scroll") }
+    Binding { target: CardStyle; property: "rounded"; value: root.checkValue("card_rounded") }
+    Binding { target: CardStyle; property: "thumbSource"; value: String(root.settingValue("thumbSource")) }
+    Binding { target: CardStyle; property: "gridScale"; value: Number(root.settingValue("gridScale")) }
     Timer {
         id: sleepTimer
         interval: 60000; repeat: true; running: root.sleepMinutes > 0
@@ -691,9 +906,41 @@ Window {
         property int btn1: 0
         property int btn2: 0
         readonly property var speeds: [0.75, 1.0, 1.25, 1.5, 2.0]
+        // "With confirmation" seeking: the bar moves to seekTarget and the video follows when OK is pressed.
+        property real seekTarget: -1
+        property bool seekWasPaused: false
+        readonly property real shownPos: seekTarget >= 0 ? seekTarget : player.position
+        function seekBy(sign) {
+            const step = Number(root.settingValue("seekStep")) * sign
+            const type = String(root.settingValue("seekType"))
+            if (type === "regular") { player.seekRelative(step); return }
+            if (seekTarget < 0) {
+                seekTarget = player.position
+                seekWasPaused = player.paused
+                if (type === "pause" && !player.paused) player.togglePause()
+            }
+            seekTarget = Math.max(0, Math.min(player.duration > 0 ? player.duration : seekTarget + step, seekTarget + step))
+        }
+        function seekFinish(apply) {
+            if (seekTarget < 0) return
+            if (apply) player.seekAbsolute(seekTarget)
+            seekTarget = -1
+            if (String(root.settingValue("seekType")) === "pause" && !seekWasPaused && player.paused) player.togglePause()
+        }
+        function okHidden() {
+            const mode = String(root.settingValue("okMode"))
+            if (mode === "ui") showUi()
+            else if (mode === "uiPause") { player.togglePause(); showUi() }
+            else if (mode === "pause") player.togglePause()
+            else { root.toggleSpeed(); showUi() }
+        }
 
         // Same order and icons as SmartTube. Entries with on:false are not implemented yet: shown dimmed, skipped by focus.
-        readonly property var row1: [
+        readonly property var row1: row1All.filter(b => root.checkValue("btn_" + b.act))
+        readonly property var row2: row2All.filter(b => root.checkValue("btn_" + b.act))
+        onRow1Changed: btn1 = Math.max(0, Math.min(btn1, row1.length - 1))
+        onRow2Changed: btn2 = Math.max(0, Math.min(btn2, row2.length - 1))
+        readonly property var row1All: [
             { icon: player.paused ? "lb_ic_play" : "lb_ic_pause", label: player.paused ? "Воспроизвести" : "Пауза", act: "pause", on: true },
             { icon: "lb_ic_skip_previous", label: root.hasPrevious ? "Предыдущее видео" : "Сначала", act: "previous", on: true },
             { icon: "lb_ic_skip_next", label: "Следующее видео", act: "next", on: root.hasNext },
@@ -703,7 +950,7 @@ Window {
             { icon: "action_chat", label: "Комментарии", act: "chat", on: root.currentId.length > 0 },
             { icon: "action_search", label: "Поиск", act: "search", on: true }
         ]
-        readonly property var row2: [
+        readonly property var row2All: [
             { icon: "lb_ic_hq", label: "Расширенные настройки воспроизведения", act: "hq", on: true },
             { icon: "action_channel", label: "Открыть канал", act: "channel", on: !!resolver.details.channelId },
             { icon: "lb_ic_thumb_up", label: root.likeState === 1 ? "Нравится ✓ (нажмите, чтобы убрать)" : "Нравится", act: "like", on: account.signedIn },
@@ -720,7 +967,7 @@ Window {
             var i = 1
             for (var k = 0; k < speeds.length; ++k)
                 if (Math.abs(speeds[k] - player.speed) < 0.01) { i = k; break }
-            player.setSpeed(speeds[(i + 1) % speeds.length])
+            root.speedPicked(speeds[(i + 1) % speeds.length])
         }
 
         function activate(act) {
@@ -768,7 +1015,7 @@ Window {
             id: hideTimer
             interval: 5000
             onTriggered: {
-                if (playerKeys.zone === 3) { restart(); return } // browsing the cards: keep the panel
+                if (playerKeys.zone === 3 || playerKeys.seekTarget >= 0) { restart(); return } // browsing the cards or choosing a seek position: keep the panel
                 playerKeys.uiVisible = false
                 playerKeys.zone = 1
             }
@@ -781,13 +1028,13 @@ Window {
                 if (panelUp && zone === 0) btn1 = step(row1, btn1, -1)
                 else if (panelUp && zone === 2) btn2 = step(row2, btn2, -1)
                 else if (panelUp && zone === 3) cards.currentIndex = Math.max(0, cards.currentIndex - 1)
-                else player.seekRelative(-Number(root.settingValue("seekStep")))
+                else seekBy(-1)
                 showUi(); break
             case Qt.Key_Right:
                 if (panelUp && zone === 0) btn1 = step(row1, btn1, 1)
                 else if (panelUp && zone === 2) btn2 = step(row2, btn2, 1)
                 else if (panelUp && zone === 3) cards.currentIndex = Math.min(cards.count - 1, cards.currentIndex + 1)
-                else player.seekRelative(Number(root.settingValue("seekStep")))
+                else seekBy(1)
                 showUi(); break
             case Qt.Key_Up:
                 // With the panel hidden, Up and Down only call it; the volume is left to the system.
@@ -805,20 +1052,22 @@ Window {
             case Qt.Key_Enter:
             case Qt.Key_Space:
                 if (root.skipPromptTo > 0) { player.seekAbsolute(root.skipPromptTo); root.skipPromptTo = 0; skipToastTimer.stop() }
-                else if (!panelUp) showUi()
-                else if (zone === 0) { activate(row1[btn1].act); showUi() }
-                else if (zone === 2) { activate(row2[btn2].act); showUi() }
+                else if (!panelUp) okHidden()
+                else if (zone === 0) { if (row1[btn1]) activate(row1[btn1].act); showUi() }
+                else if (zone === 2) { if (row2[btn2]) activate(row2[btn2].act); showUi() }
                 else if (zone === 3) {
                     const id = root.queueModel.videoIdAt(cards.currentIndex)
                     if (id.length > 0 && id !== root.currentId) root.playVideo(id, root.queueModel)
                     else showUi()
                 }
+                else if (seekTarget >= 0) { seekFinish(true); showUi() }
                 else { player.togglePause(); showUi() }
                 break
             case Qt.Key_F:      root.toggleFullscreen(); break
             case Qt.Key_Escape:
             case Qt.Key_Back:
-                if (uiVisible && zone !== 1) { zone = 1; showUi() }
+                if (seekTarget >= 0) { seekFinish(false); showUi() }
+                else if (uiVisible && zone !== 1) { zone = 1; showUi() }
                 else root.stopPlayback()
                 break
             default: return
@@ -892,7 +1141,7 @@ Window {
                         }
                         // Tooltip pill above the selected button.
                         Rectangle {
-                            visible: cell.sel
+                            visible: cell.sel && root.checkValue("showTooltips")
                             anchors { left: parent.left; leftMargin: -20; bottom: parent.top; bottomMargin: 6 }
                             width: tip.width + 28; height: 34; radius: 17
                             color: "#e6555555"
@@ -918,7 +1167,7 @@ Window {
             Column {
                 anchors { right: parent.right; rightMargin: 76; bottom: bar.top; bottomMargin: 14 }
                 spacing: 2
-                Text { anchors.right: parent.right; color: "#bbbbbb"; font.pixelSize: 20; text: root.clockDate + "  " + root.clockTime }
+                Text { anchors.right: parent.right; color: "#bbbbbb"; font.pixelSize: 20; visible: root.checkValue("showClock"); text: root.clockDate + "  " + root.clockTime }
             }
 
             Rectangle {
@@ -927,15 +1176,29 @@ Window {
                 height: 7
                 radius: 3
                 color: "#808080"
+                // SponsorBlock colour marks of the segments (Settings → SponsorBlock → Цветовые метки).
+                Repeater {
+                    model: appSettings.sponsorBlock && player.duration > 0 ? sponsor.segments : []
+                    Rectangle {
+                        required property var modelData
+                        readonly property var colors: ({ sponsor: "#00d400", intro: "#00ffff", outro: "#0202ed", interaction: "#cc00ff",
+                                                         selfpromo: "#ffff00", music_offtopic: "#ff9900", preview: "#008fd6", filler: "#7300ff" })
+                        visible: root.checkValue("mark_" + modelData.category) && colors[modelData.category] !== undefined
+                        x: Math.min(1, modelData.start / player.duration) * bar.width
+                        width: Math.max(2, (Math.min(player.duration, modelData.end) - modelData.start) / player.duration * bar.width)
+                        height: parent.height
+                        color: colors[modelData.category] || "transparent"
+                    }
+                }
                 Rectangle {
-                    width: player.duration > 0 ? Math.min(1, player.position / player.duration) * parent.width : 0
+                    width: player.duration > 0 ? Math.min(1, playerKeys.shownPos / player.duration) * parent.width : 0
                     height: parent.height
                     radius: 3
                     color: "#ff2d2d"
                 }
                 Rectangle {
                     readonly property real big: playerKeys.zone === 1 ? 24 : 14
-                    x: (player.duration > 0 ? Math.min(1, player.position / player.duration) * bar.width : 0) - width / 2
+                    x: (player.duration > 0 ? Math.min(1, playerKeys.shownPos / player.duration) * bar.width : 0) - width / 2
                     anchors.verticalCenter: parent.verticalCenter
                     width: big; height: big; radius: big / 2
                     color: "white"
@@ -953,10 +1216,12 @@ Window {
             Column {
                 anchors { right: parent.right; rightMargin: 76; bottom: parent.bottom; bottomMargin: 28 }
                 spacing: 2
-                Text { anchors.right: parent.right; color: "#bbbbbb"; font.pixelSize: 20
-                       text: "Осталось: " + root.fmt(Math.max(0, player.duration - player.position)) }
-                Text { anchors.right: parent.right; color: "white"; font.pixelSize: 22
-                       text: root.fmt(player.position) + "  /  " + root.fmt(player.duration) }
+                Text { anchors.right: parent.right; color: "#bbbbbb"; font.pixelSize: 20; visible: root.checkValue("showRemaining")
+                       text: "Осталось: " + root.fmt(Math.max(0, player.duration - playerKeys.shownPos)) }
+                Text { anchors.right: parent.right; color: "#bbbbbb"; font.pixelSize: 20; visible: root.checkValue("showEnding") && player.duration > 0
+                       text: "Закончится в " + Qt.formatTime(new Date(Date.now() + Math.max(0, player.duration - playerKeys.shownPos) / Math.max(0.1, player.speed) * 1000), "HH:mm") }
+                Text { anchors.right: parent.right; color: playerKeys.seekTarget >= 0 ? "#ffd54f" : "white"; font.pixelSize: 22
+                       text: root.fmt(playerKeys.shownPos) + "  /  " + root.fmt(player.duration) }
             }
         }
 
@@ -1063,14 +1328,18 @@ Window {
                 Behavior on opacity { NumberAnimation { duration: 150 } }
                 height: 112
                 property int cur: 0 // 0 search, 1 account
+                readonly property bool searchOn: root.checkValue("top_search")
+                readonly property bool accountOn: root.checkValue("top_account")
+                // The button that is really selected: a hidden one is skipped.
+                readonly property int eff: (cur === 0 && !searchOn) ? 1 : ((cur === 1 && !accountOn) ? 0 : cur)
 
                 Keys.onEscapePressed: root.backAtRoot()
                 Keys.onBackPressed: root.backAtRoot()
-                Keys.onLeftPressed: { if (cur === 0) root.openSidebar(); else cur = 0 }
-                Keys.onRightPressed: cur = 1
+                Keys.onLeftPressed: { if (eff === 0 || !searchOn) root.openSidebar(); else cur = 0 }
+                Keys.onRightPressed: { if (accountOn) cur = 1 }
                 Keys.onDownPressed: root.pages[root.tab].focusContent()
-                Keys.onReturnPressed: { if (cur === 0) root.openSearch(); else { root.tab = 3; signInPage.focusContent() } }
-                Keys.onEnterPressed: { if (cur === 0) root.openSearch(); else { root.tab = 3; signInPage.focusContent() } }
+                Keys.onReturnPressed: { if (!searchOn && !accountOn) return; if (eff === 0) root.openSearch(); else { root.tab = 3; signInPage.focusContent() } }
+                Keys.onEnterPressed: { if (!searchOn && !accountOn) return; if (eff === 0) root.openSearch(); else { root.tab = 3; signInPage.focusContent() } }
 
                 Row {
                     x: 76
@@ -1079,10 +1348,11 @@ Window {
 
                     // Search button
                     Rectangle {
+                        visible: header.searchOn
                         width: 68; height: 68; radius: 34
                         color: "#e52d27"
-                        scale: header.activeFocus && header.cur === 0 ? 1.12 : 1
-                        border.width: header.activeFocus && header.cur === 0 ? 3 : 0
+                        scale: header.activeFocus && header.eff === 0 && header.searchOn ? 1.12 : 1
+                        border.width: header.activeFocus && header.eff === 0 && header.searchOn ? 3 : 0
                         border.color: "white"
                         Behavior on scale { NumberAnimation { duration: 100 } }
                         Rectangle {
@@ -1102,8 +1372,9 @@ Window {
 
                     // Account button: the account photo once it is known
                     Item {
+                        visible: header.accountOn
                         width: 68; height: 68
-                        scale: header.activeFocus && header.cur === 1 ? 1.12 : 1
+                        scale: header.activeFocus && header.eff === 1 && header.accountOn ? 1.12 : 1
                         Behavior on scale { NumberAnimation { duration: 100 } }
                         Avatar {
                             anchors.fill: parent
@@ -1114,7 +1385,7 @@ Window {
                             anchors.fill: parent
                             radius: width / 2
                             color: "transparent"
-                            border.width: header.activeFocus && header.cur === 1 ? 3 : 0
+                            border.width: header.activeFocus && header.eff === 1 && header.accountOn ? 3 : 0
                             border.color: "white"
                         }
                         TapHandler { onTapped: { root.tab = 3; signInPage.focusContent() } }
@@ -1124,6 +1395,7 @@ Window {
                 // Clock + date
                 Column {
                     id: clockBox
+                    visible: root.checkValue("homeClock")
                     anchors { right: logo.left; rightMargin: 30; top: parent.top; topMargin: 42 }
                     spacing: 0
                     Text {
@@ -1164,6 +1436,7 @@ Window {
                     visible: root.tab === 0
                     SearchPage {
                         id: searchPage
+                        autoFocusResults: root.checkValue("search_focus")
                         anchors.fill: parent
                         onPlayRequested: (id, queue) => root.playVideo(id, queue)
                         onNavRequested: header.forceActiveFocus()

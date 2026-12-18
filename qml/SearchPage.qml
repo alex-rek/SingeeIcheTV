@@ -8,6 +8,7 @@ import SingeeIcheTV
 FocusScope {
     id: page
 
+    property bool autoFocusResults: true
     signal playRequested(string videoId, var queue)
     signal navRequested()
     signal channelRequested(string videoId)
@@ -33,7 +34,7 @@ FocusScope {
         }
         onAccepted: {
             search.search(text)
-            grid.forceActiveFocus()
+            if (page.autoFocusResults) grid.forceActiveFocus()
         }
         Keys.onUpPressed: page.navRequested()
         Keys.onEscapePressed: page.navRequested()
@@ -55,7 +56,7 @@ FocusScope {
         id: grid
         anchors { top: field.bottom; topMargin: 12; left: parent.left; right: parent.right; bottom: parent.bottom }
         clip: true
-        cellWidth: Math.floor(width / Math.max(1, Math.floor(width / 290)))
+        cellWidth: Math.floor(width / Math.max(1, Math.floor(width / (290 * CardStyle.gridScale))))
         cellHeight: (cellWidth - 16) * 9 / 16 + 120
         model: search.model
         keyNavigationEnabled: true

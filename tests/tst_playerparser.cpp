@@ -57,6 +57,17 @@ private slots:
         QCOMPARE(choice.videoCodec, QStringLiteral("vp9")); // no H.264 above 1080p
     }
 
+    void videoPresetPicksHeightAndCodec()
+    {
+        const auto vp9 = innertube::chooseStreams(load("player_android_sample.json"), 1080, 0, 0, QString(), QStringLiteral("720,30,vp9"));
+        QVERIFY(vp9.ok);
+        QCOMPARE(vp9.height, 720);
+        QCOMPARE(vp9.videoCodec, QStringLiteral("vp9"));
+        const auto avc = innertube::chooseStreams(load("player_android_sample.json"), 1080, 0, 0, QString(), QStringLiteral("480,30,avc"));
+        QCOMPARE(avc.height, 480);
+        QCOMPARE(avc.videoCodec, QStringLiteral("avc1"));
+    }
+
     void reportsPlayabilityReason()
     {
         const auto choice = innertube::chooseStreams(load("player_login_required.json"));

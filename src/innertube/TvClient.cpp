@@ -28,6 +28,15 @@ void setPageId(const QString &pageId)
     g_pageId = pageId;
 }
 
+static QString g_language = QStringLiteral("ru");
+static QString g_region = QStringLiteral("US");
+
+void setLocale(const QString &language, const QString &region)
+{
+    g_language = language.isEmpty() ? QStringLiteral("ru") : language;
+    g_region = region.isEmpty() ? QStringLiteral("US") : region;
+}
+
 QByteArray tvRequestBody(const QJsonObject &extra, const QString &clientName, const QString &clientVersion)
 {
     const QJsonObject client{
@@ -38,8 +47,8 @@ QByteArray tvRequestBody(const QJsonObject &extra, const QString &clientName, co
         {"tvAppInfo", QJsonObject{{"appQuality", "TV_APP_QUALITY_FULL_ANIMATION"}, {"zylonLeftNav", true}}},
         {"webpSupport", false},
         {"animatedWebpSupport", true},
-        {"acceptLanguage", "ru"},
-        {"acceptRegion", "US"},
+        {"acceptLanguage", g_language},
+        {"acceptRegion", g_region},
         {"utcOffsetMinutes", "0"},
     };
     QJsonObject body{

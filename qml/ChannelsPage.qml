@@ -117,7 +117,7 @@ FocusScope {
         id: grid
         anchors { top: parent.top; bottom: parent.bottom; right: parent.right; left: chips.right; topMargin: 8; leftMargin: 8 }
         clip: true
-        cellWidth: Math.floor(width / Math.max(1, Math.floor(width / 290)))
+        cellWidth: Math.floor(width / Math.max(1, Math.floor(width / (290 * CardStyle.gridScale))))
         cellHeight: (cellWidth - 16) * 9 / 16 + 120
         model: videoFeed.grid
         keyNavigationEnabled: true

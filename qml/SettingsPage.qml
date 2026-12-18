@@ -27,12 +27,16 @@ FocusScope {
     // The cards of the settings screen, like SmartTube's.
     readonly property var groups: [
         { name: "Аккаунты",     icon: "settings_account", accounts: true },
+        { name: "Язык/Страна",  icon: "action_chat" },
         { name: "Общие",        icon: "icon_settings" },
+        { name: "Главный экран", icon: "icon_home" },
         { name: "Плеер",        icon: "settings_hq" },
         { name: "Субтитры",     icon: "lb_ic_cc" },
+        { name: "Поиск",        icon: "action_search" },
         { name: "SponsorBlock", icon: "sponsorblock" },
         { name: "DeArrow",      icon: "dearrow" },
-        { name: "О программе",  icon: "action_info" }
+        { name: "Бэкап и восстановление", icon: "icon_history" },
+        { name: "О приложении", icon: "action_info" }
     ]
     function openGroup(g) {
         if (g.accounts) page.accountsRequested()
@@ -105,9 +109,15 @@ FocusScope {
                     fg: card.current ? "#ffffff" : "#ffffff"
                 }
                 Text {
+                    // Long names ("Бэкап и восстановление") wrap onto a second line instead of being cut.
                     anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 12 }
                     width: parent.width - 16
+                    height: 56
                     horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignBottom
+                    wrapMode: Text.Wrap
+                    fontSizeMode: Text.Fit
+                    minimumPixelSize: 16
                     elide: Text.ElideRight
                     text: card.modelData.name
                     color: card.current ? "#111111" : "white"

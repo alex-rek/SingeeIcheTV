@@ -35,6 +35,9 @@ public:
     QVariant data(const QModelIndex &index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
+    // Where the list is shown ("home", "subs" or "other"): the Settings → Общие → «Скрывать содержимое» switches
+    // of that place drop watched videos and live streams from the items that are loaded from now on.
+    void setScope(const QString &scope) { m_scope = scope; }
     void setItems(const QList<VideoItem> &items);
     void appendItems(const QList<VideoItem> &items); // keeps the view where it is
     void applyBranding(const QString &videoId, const QString &title, const QString &thumbnailUrl); // DeArrow
@@ -47,6 +50,7 @@ public:
     Q_INVOKABLE QString playlistAt(int row) const; // browse id of a playlist tile, empty for videos
 
 private:
-    static void brand(QList<VideoItem> &items);
+    void brand(QList<VideoItem> &items) const;
+    QString m_scope = QStringLiteral("other");
     QList<VideoItem> m_items;
 };

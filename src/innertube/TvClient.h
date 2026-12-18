@@ -20,6 +20,8 @@ QByteArray tvRequestBody(const QJsonObject &extra, const QString &clientName = {
 // Brand channel of the signed-in Google account that requests act as ("" = the account's own channel).
 // Sent as X-Goog-Pageid together with the access token, like SmartTube does.
 void setPageId(const QString &pageId);
+// Interface language and country sent with every request (Settings → Язык/Страна), e.g. "ru" and "US".
+void setLocale(const QString &language, const QString &region);
 
 // JSON POST request to a youtubei endpoint with TV headers; adds a Bearer token when given.
 QNetworkRequest tvRequest(const QString &url, const QString &accessToken = {});

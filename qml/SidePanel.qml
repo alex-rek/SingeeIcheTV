@@ -4,7 +4,8 @@
 import QtQuick
 
 // The panel that slides in over the right edge of the player (SmartTube's settings, description, queue ...).
-// A page is { title, items: [{ label, value, check, id }] } or { title, text } for plain reading.
+// A page is { title, items: [{ label, desc, value, check, box, id }] } or { title, text } for plain reading.
+// `check` draws a radio button (a tick box when `box` is set); `desc` is an explanation under the label.
 FocusScope {
     id: panel
 
@@ -68,28 +69,64 @@ FocusScope {
             required property int index
             required property var modelData
             readonly property bool current: ListView.isCurrentItem && panel.activeFocus
+            // A long value ("Завершать воспроизведение после одного видео") goes under the label, like SmartTube does.
+            readonly property string valueStr: row.modelData.value !== undefined ? String(row.modelData.value) : ""
+            readonly property bool longValue: valueStr.length > 18
             width: list.width
-            height: 68
+            height: Math.max(68, texts.implicitHeight + 24)
             color: current ? "#33ffffff" : "transparent"
 
-            Text {
+            Column {
+                id: texts
                 anchors { left: parent.left; leftMargin: 36; right: valueText.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                text: row.modelData.label
-                color: "white"
-                font.pixelSize: 26
-                elide: Text.ElideRight
+                spacing: 2
+                Text {
+                    width: parent.width
+                    text: row.modelData.label
+                    color: "white"
+                    font.pixelSize: 26
+                    wrapMode: Text.Wrap
+                    maximumLineCount: 2
+                    elide: Text.ElideRight
+                }
+                Text {
+                    visible: text.length > 0
+                    width: parent.width
+                    text: row.modelData.desc || (row.longValue ? row.valueStr : "")
+                    color: "#9a9a9a"
+                    font.pixelSize: 19
+                    wrapMode: Text.Wrap
+                    maximumLineCount: 4
+                    elide: Text.ElideRight
+                }
             }
             Text {
                 id: valueText
                 anchors { right: parent.right; rightMargin: 36; verticalCenter: parent.verticalCenter }
                 visible: row.modelData.check === undefined
-                text: row.modelData.value !== undefined ? row.modelData.value : ""
+                text: row.longValue ? "" : row.valueStr
                 color: "#aaaaaa"
                 font.pixelSize: 24
             }
             // Choice lists show radio buttons like SmartTube: a ring, with a red dot in the chosen one.
+            // Boxes (several may be ticked) are rounded squares, red with a tick when on.
             Rectangle {
-                visible: row.modelData.check !== undefined
+                visible: row.modelData.check !== undefined && row.modelData.box === true
+                anchors { right: parent.right; rightMargin: 36; verticalCenter: parent.verticalCenter }
+                width: 32; height: 32; radius: 6
+                color: row.modelData.check ? "#e53935" : "transparent"
+                border { width: 3; color: row.modelData.check ? "#e53935" : "#b0b0b0" }
+                Text {
+                    visible: row.modelData.check === true
+                    anchors.centerIn: parent
+                    text: "\u2713"
+                    color: "white"
+                    font.pixelSize: 24
+                    font.bold: true
+                }
+            }
+            Rectangle {
+                visible: row.modelData.check !== undefined && row.modelData.box !== true
                 anchors { right: parent.right; rightMargin: 36; verticalCenter: parent.verticalCenter }
                 width: 32; height: 32; radius: 16
                 color: "transparent"

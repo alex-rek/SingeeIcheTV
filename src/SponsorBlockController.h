@@ -9,6 +9,7 @@
 
 #include <QNetworkAccessManager>
 #include <QObject>
+#include <QSet>
 #include <QtQml/qqmlregistration.h>
 
 // SponsorBlock: skips the sponsor, self-promotion, intro and similar segments that the community marked.
@@ -18,6 +19,10 @@ class SponsorBlockController : public QObject
     QML_ELEMENT
     Q_PROPERTY(bool enabled READ enabled WRITE setEnabled NOTIFY enabledChanged)
     Q_PROPERTY(int segmentCount READ segmentCount NOTIFY segmentsChanged)
+    // [{start, end, category}] of the loaded video, for the colour marks on the progress bar.
+    Q_PROPERTY(QVariantList segments READ segments NOTIFY segmentsChanged)
+    // Do not jump over the same segment again when the viewer rewinds to it.
+    Q_PROPERTY(bool skipOnce READ skipOnce WRITE setSkipOnce NOTIFY actionsChanged)
 
 public:
     explicit SponsorBlockController(QObject *parent = nullptr) : QObject(parent) {}
@@ -25,6 +30,9 @@ public:
     bool enabled() const { return m_enabled; }
     void setEnabled(bool on);
     int segmentCount() const { return static_cast<int>(m_segments.size()); }
+    QVariantList segments() const;
+    bool skipOnce() const { return m_skipOnce; }
+    void setSkipOnce(bool on) { m_skipOnce = on; }
 
     Q_INVOKABLE void load(const QString &videoId);
     Q_INVOKABLE void clear();
@@ -58,5 +66,7 @@ private:
     QList<community::SkipSegment> m_segments;
     QString m_videoId;
     QString m_lastSkipped;
+    QSet<QString> m_done;
+    bool m_skipOnce = false;
     quint64 m_generation = 0;
 };

@@ -45,6 +45,7 @@ void ShelfListModel::setShelves(const QList<innertube::Shelf> &shelves)
         if (allShorts(shelf))
             continue; // a Shorts shelf: Shorts are not shown yet
         auto *model = new VideoListModel(this);
+        model->setScope(QStringLiteral("home"));
         model->setItems(shelf.items);
         m_rows.append({shelf.title, model, shelf.continuation});
     }
@@ -62,6 +63,7 @@ void ShelfListModel::appendShelves(const QList<innertube::Shelf> &all)
     beginInsertRows({}, static_cast<int>(m_rows.size()), static_cast<int>(m_rows.size() + shelves.size() - 1));
     for (const innertube::Shelf &shelf : shelves) {
         auto *model = new VideoListModel(this);
+        model->setScope(QStringLiteral("home"));
         model->setItems(shelf.items);
         m_rows.append({shelf.title, model, shelf.continuation});
     }

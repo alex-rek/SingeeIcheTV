@@ -50,6 +50,8 @@ public:
     Q_INVOKABLE void resolve(const QString &videoId, int maxHeight = 1080, int videoItag = 0, int audioItag = 0,
                              const QString &audioLanguage = QString());
     Q_INVOKABLE void cancel();
+    // "Профиль видео" of the Settings ("height,fps,codec", "" = none): used by the following resolve() calls.
+    Q_INVOKABLE void setVideoPreset(const QString &preset) { m_videoPreset = preset; }
     // Fetches and preprocesses the player script ahead of the first video, so playback starts sooner.
     Q_INVOKABLE void warmUp();
 
@@ -85,7 +87,7 @@ private:
     void readDetails(const QJsonObject &response);
     void storeFormats(const innertube::StreamChoice &choice);
     QVariantList m_videoFormats, m_audioFormats, m_audioLanguages;
-    QString m_audioLanguage, m_wantAudioLanguage;
+    QString m_audioLanguage, m_wantAudioLanguage, m_videoPreset;
     int m_videoItag = 0, m_audioItag = 0;
     int m_wantVideoItag = 0, m_wantAudioItag = 0;
     QVariantMap m_details;
