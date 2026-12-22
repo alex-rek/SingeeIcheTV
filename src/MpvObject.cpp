@@ -197,10 +197,12 @@ MpvObject::MpvObject(QQuickItem *parent) : QQuickFramebufferObject(parent)
     mpv_observe_property(m_mpv, 0, "mute", MPV_FORMAT_FLAG);
     mpv_observe_property(m_mpv, 0, "volume", MPV_FORMAT_DOUBLE);
 
-    mpv_set_wakeup_callback(m_mpv, MpvObject::onMpvWakeup, this);
-
+    // Connect first: mpv calls the wakeup callback once and stays silent until the events are read, and the property
+    // observers above already queued some, so a callback that fires before the connect would lose them for good.
     connect(this, &MpvObject::mpvEvents, this, &MpvObject::handleMpvEvents, Qt::QueuedConnection);
     connect(this, &MpvObject::videoReconfig, this, &MpvObject::doUpdate, Qt::QueuedConnection);
+
+    mpv_set_wakeup_callback(m_mpv, MpvObject::onMpvWakeup, this);
 }
 
 MpvObject::~MpvObject()
